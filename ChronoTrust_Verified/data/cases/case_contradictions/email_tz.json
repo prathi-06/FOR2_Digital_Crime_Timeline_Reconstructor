@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "ev_con_tz_001",
+    "sent_at": "2026-06-17T16:46:40+05:30",
+    "sender": "x@corp.local",
+    "recipient": "y@corp.local",
+    "user": "mallory",
+    "host": "mail-tz",
+    "ip": null,
+    "session": null,
+    "request_id": null,
+    "role": null,
+    "direction": "inbound",
+    "header_received_utc": null,
+    "subject": "TZ",
+    "message": "Timezone mismatched message"
+  }
+]

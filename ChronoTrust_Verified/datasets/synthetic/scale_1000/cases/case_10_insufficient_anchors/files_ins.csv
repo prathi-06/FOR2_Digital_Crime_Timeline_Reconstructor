@@ -1,0 +1,21 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,server_ack_utc,path,operation,bytes,message
+case_10_insufficient_anchors_s10_ins_00001,2026-07-10 09:51:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,fs-10,,,2026-07-10T10:00:01+00:00,/srv/exports/report.csv,READ,4096,Unanchored file read #1
+case_10_insufficient_anchors_s10_ins_00002,2026-07-10 09:52:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #2
+case_10_insufficient_anchors_s10_ins_00003,2026-07-10 09:52:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #3
+case_10_insufficient_anchors_s10_ins_00004,2026-07-10 09:53:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #4
+case_10_insufficient_anchors_s10_ins_00005,2026-07-10 09:53:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #5
+case_10_insufficient_anchors_s10_ins_00006,2026-07-10 09:54:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #6
+case_10_insufficient_anchors_s10_ins_00007,2026-07-10 09:54:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #7
+case_10_insufficient_anchors_s10_ins_00008,2026-07-10 09:55:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #8
+case_10_insufficient_anchors_s10_ins_00009,2026-07-10 09:55:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #9
+case_10_insufficient_anchors_s10_ins_00010,2026-07-10 09:56:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #10
+case_10_insufficient_anchors_s10_ins_00011,2026-07-10 09:56:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_3,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #11
+case_10_insufficient_anchors_s10_ins_00012,2026-07-10 09:57:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_3,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #12
+case_10_insufficient_anchors_s10_ins_00013,2026-07-10 09:57:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_3,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #13
+case_10_insufficient_anchors_s10_ins_00014,2026-07-10 09:58:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_3,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #14
+case_10_insufficient_anchors_s10_ins_00015,2026-07-10 09:58:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_3,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #15
+case_10_insufficient_anchors_s10_ins_00016,2026-07-10 09:59:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_4,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #16
+case_10_insufficient_anchors_s10_ins_00017,2026-07-10 09:59:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_4,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #17
+case_10_insufficient_anchors_s10_ins_00018,2026-07-10 10:00:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_4,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #18
+case_10_insufficient_anchors_s10_ins_00019,2026-07-10 10:00:40,u10,10.20.1.10,sess_case_10_insufficient_anchors_4,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #19
+case_10_insufficient_anchors_s10_ins_00020,2026-07-10 10:01:10,u10,10.20.1.10,sess_case_10_insufficient_anchors_4,fs-10,,,,/srv/exports/report.csv,READ,4096,Unanchored file read #20

@@ -1,0 +1,37 @@
+--- baseline/v2/trust/segments.py	2026-12-19 13:25:53.189839545 +0530
++++ trust/segments.py	2026-12-19 13:26:10.644683147 +0530
+@@ -584,7 +584,23 @@
+             p_start, p_end = min(seqs), max(seqs)
+ 
+             ev_res = _evaluate_anchor_cluster(part_anchors, policy)
+-            if ev_res.ok:
++            # A majority fit may discard a sustained shift as a run of outliers.
++            # Require independent sequence positions, not two fields of one event.
++            clusters = None
++            if ev_res.ok and ev_res.rejected_outliers:
++                rejected = {a.sequence_value for a, _ in ev_res.rejected_outliers}
++                accepted = {a.sequence_value for a in part_anchors if a.anchor_id in ev_res.inlier_anchor_ids}
++                run_length = 0
++                for pos in sorted(rejected | accepted):
++                    run_length = run_length + 1 if pos in rejected - accepted else 0
++                    if run_length >= max(2, policy.min_anchors_per_segment):
++                        candidate = _partition_anchors_dp(part_anchors, policy)
++                        if candidate:
++                            cost = len(candidate) + sum(len(c.eval_res.rejected_outliers) for c in candidate)
++                            if cost <= 1 + len(ev_res.rejected_outliers):
++                                clusters = candidate
++                        break
++            if ev_res.ok and clusters is None:
+                 seg_counter += 1
+                 seg_id = f"seg_{sid}_{seg_counter:02d}"
+                 method = "time_change_event" if (len(partitions) > 1) else "global_offset"
+@@ -627,7 +643,8 @@
+                     )
+                 continue
+ 
+-            clusters = _partition_anchors_dp(part_anchors, policy)
++            if clusters is None:
++                clusters = _partition_anchors_dp(part_anchors, policy)
+             if clusters is None:
+                 any_unknown_part = True
+                 if len(part_anchors) >= policy.min_anchors_per_segment:

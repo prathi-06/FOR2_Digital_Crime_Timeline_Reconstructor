@@ -1,0 +1,6 @@
+{"sequence": 1, "time": "2026-10-13T14:44:54+05:30", "message": "Browser started", "request_id": "C-req-1", "session": "C-session", "server_time": "2026-10-13T09:15:24+00:00"}
+{"sequence": 2, "time": "2026-10-13T14:45:54+05:30", "message": "Credential prompt", "request_id": "C-req-2", "session": "C-session", "server_time": null}
+{"sequence": 3, "time": "2026-10-13T14:46:54+05:30", "message": "Cache updated", "request_id": "C-req-3", "session": "C-session", "server_time": null}
+{"sequence": 4, "time": "2026-10-13T14:47:54+05:30", "message": "System clock checked", "request_id": "C-req-4", "session": "C-session", "server_time": null}
+{"sequence": 5, "time": "2026-10-13T14:48:54+05:30", "message": "File opened", "request_id": "C-req-5", "session": "C-session", "server_time": null}
+{"sequence": 6, "time": "2026-10-13T14:49:54+05:30", "message": "Window closed", "request_id": "C-req-6", "session": "C-session", "server_time": "2026-10-13T09:20:24+00:00"}

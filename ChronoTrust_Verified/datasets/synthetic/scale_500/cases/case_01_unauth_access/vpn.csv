@@ -1,0 +1,15 @@
+event_id,seq_id,timestamp,user,ip,session_id,host,request_id,role,dst_ip,dst_port,action,message
+case_01_unauth_access_s01_vpn_00001,1,2026-07-01T08:00:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,req-01-login,request,198.51.100.10,443,ALLOW,VPN tunnel auth #1
+case_01_unauth_access_s01_vpn_00002,2,2026-07-01T08:00:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #2
+case_01_unauth_access_s01_vpn_00003,3,2026-07-01T08:01:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #3
+case_01_unauth_access_s01_vpn_00004,4,2026-07-01T08:01:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #4
+case_01_unauth_access_s01_vpn_00005,5,2026-07-01T08:02:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #5
+case_01_unauth_access_s01_vpn_00006,6,2026-07-01T08:02:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_2,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #6
+case_01_unauth_access_s01_vpn_00007,7,2026-07-01T08:03:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_2,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #7
+case_01_unauth_access_s01_vpn_00008,8,2026-07-01T08:03:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_2,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #8
+case_01_unauth_access_s01_vpn_00009,9,2026-07-01T08:04:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_2,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #9
+case_01_unauth_access_s01_vpn_00010,10,2026-07-01T08:04:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_2,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #10
+case_01_unauth_access_s01_vpn_00011,11,2026-07-01T08:05:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_3,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #11
+case_01_unauth_access_s01_vpn_00012,12,2026-07-01T08:05:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_3,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #12
+case_01_unauth_access_s01_vpn_00013,13,2026-07-01T08:06:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_3,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #13
+case_01_unauth_access_s01_vpn_00014,14,2026-07-01T08:06:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_3,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #14

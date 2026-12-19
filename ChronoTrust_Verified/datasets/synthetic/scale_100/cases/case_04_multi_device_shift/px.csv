@@ -1,0 +1,3 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_04_multi_device_shift_s04_px_00001,2026-07-04 02:00:00,bob,10.20.1.10,sess_case_04_multi_device_shift_1,px-ny,,,GET,/api,200,Proxy pivot #1
+case_04_multi_device_shift_s04_px_00002,2026-07-04 02:00:25,bob,10.20.1.10,sess_case_04_multi_device_shift_1,px-ny,,,GET,/api,200,Proxy pivot #2

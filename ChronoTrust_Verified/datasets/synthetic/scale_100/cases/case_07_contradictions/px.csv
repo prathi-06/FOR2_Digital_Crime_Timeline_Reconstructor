@@ -1,0 +1,4 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_07_contradictions_px_001,2026-07-07 11:01:00,mallory,,,px-07,req-7-imp,request,GET,/api,200,GET /transfer 200
+case_07_contradictions_px_002,2026-07-07 11:08:50,mallory,,,px-07,req-7-cyc2,request,GET,/api,200,Cycle D
+case_07_contradictions_s07_px_00001,2026-07-07 11:15:00,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #1

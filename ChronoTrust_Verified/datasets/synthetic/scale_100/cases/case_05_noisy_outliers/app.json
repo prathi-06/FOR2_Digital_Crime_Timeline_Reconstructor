@@ -1,0 +1,44 @@
+[
+  {
+    "event_id": "case_05_noisy_outliers_s05_app_00001",
+    "timestamp": "2026-07-05T14:00:10Z",
+    "user": "netops",
+    "ip": "10.20.1.10",
+    "session_id": "sess_case_05_noisy_outliers_1",
+    "host": "app-05",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Reference log #1"
+  },
+  {
+    "event_id": "case_05_noisy_outliers_s05_app_00002",
+    "timestamp": "2026-07-05T14:00:40Z",
+    "user": "netops",
+    "ip": "10.20.1.10",
+    "session_id": "sess_case_05_noisy_outliers_1",
+    "host": "app-05",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Reference log #2"
+  },
+  {
+    "event_id": "case_05_noisy_outliers_s05_app_00003",
+    "timestamp": "2026-07-05T14:01:10Z",
+    "user": "netops",
+    "ip": "10.20.1.10",
+    "session_id": "sess_case_05_noisy_outliers_1",
+    "host": "app-05",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Reference log #3"
+  }
+]

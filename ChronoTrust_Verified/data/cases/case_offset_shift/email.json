@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "ev_off_mail_001",
+    "sent_at": "2026-06-16 11:04:10",
+    "sender": "soc@corp.local",
+    "recipient": "admin@corp.local",
+    "user": "eve",
+    "host": "mail-ber",
+    "ip": "192.168.10.90",
+    "session": "sess-o1",
+    "request_id": "req-off-3",
+    "role": "request",
+    "direction": "outbound",
+    "header_received_utc": null,
+    "subject": "Notice",
+    "message": "Alert dispatched to admin"
+  },
+  {
+    "event_id": "ev_off_mail_002",
+    "sent_at": "2026-06-16 11:08:20",
+    "sender": "soc@corp.local",
+    "recipient": "admin@corp.local",
+    "user": "eve",
+    "host": "mail-ber",
+    "ip": "192.168.10.90",
+    "session": "sess-o1",
+    "request_id": "req-off-4",
+    "role": "response",
+    "direction": "outbound",
+    "header_received_utc": null,
+    "subject": "Notice",
+    "message": "Session summary emailed"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "event_id": "case_07_contradictions_app_001",
+    "seq_id": 1,
+    "timestamp": "2026-07-07T11:05:00Z",
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "app-07",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Tx start"
+  },
+  {
+    "event_id": "case_07_contradictions_app_002",
+    "seq_id": 2,
+    "timestamp": "2026-07-07T11:04:00Z",
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "app-07",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Tx commit"
+  },
+  {
+    "event_id": "case_07_contradictions_app_003",
+    "seq_id": 3,
+    "timestamp": null,
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "app-07",
+    "request_id": "req-7-cyc2",
+    "role": "response",
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Cycle A"
+  },
+  {
+    "event_id": "case_07_contradictions_app_004",
+    "seq_id": 4,
+    "timestamp": null,
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "app-07",
+    "request_id": "req-7-cyc1",
+    "role": "request",
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Cycle B"
+  }
+]

@@ -1,0 +1,13 @@
+event_id,RecordNumber,TimeCreated,user,ip,session_id,host,request_id,role,EventType,Message
+case_04_multi_device_shift_s04_win_00001,1,2026-07-04 11:30,bob,10.20.1.10,sess_case_04_multi_device_shift_1,win-blr,,,Audit,Lateral logon #1
+case_04_multi_device_shift_s04_win_00002,2,2026-07-04 11:30,bob,10.20.1.10,sess_case_04_multi_device_shift_1,win-blr,,,Audit,Lateral logon #2
+case_04_multi_device_shift_s04_win_00003,3,2026-07-04 11:31,bob,10.20.1.10,sess_case_04_multi_device_shift_1,win-blr,,,Audit,Lateral logon #3
+case_04_multi_device_shift_s04_win_00004,4,2026-07-04 11:31,bob,10.20.1.10,sess_case_04_multi_device_shift_1,win-blr,,,Audit,Lateral logon #4
+case_04_multi_device_shift_s04_win_00005,5,2026-07-04 11:31,bob,10.20.1.10,sess_case_04_multi_device_shift_1,win-blr,,,Audit,Lateral logon #5
+case_04_multi_device_shift_s04_win_00006,6,2026-07-04 11:32,bob,10.20.1.10,sess_case_04_multi_device_shift_2,win-blr,,,Audit,Lateral logon #6
+case_04_multi_device_shift_s04_win_00007,7,2026-07-04 11:32,bob,10.20.1.10,sess_case_04_multi_device_shift_2,win-blr,,,Audit,Lateral logon #7
+case_04_multi_device_shift_s04_win_00008,8,2026-07-04 11:33,bob,10.20.1.10,sess_case_04_multi_device_shift_2,win-blr,,,Audit,Lateral logon #8
+case_04_multi_device_shift_s04_win_00009,9,2026-07-04 11:33,bob,10.20.1.10,sess_case_04_multi_device_shift_2,win-blr,,,Audit,Lateral logon #9
+case_04_multi_device_shift_s04_win_00010,10,2026-07-04 11:33,bob,10.20.1.10,sess_case_04_multi_device_shift_2,win-blr,,,Audit,Lateral logon #10
+case_04_multi_device_shift_s04_win_00011,11,2026-07-04 11:34,bob,10.20.1.10,sess_case_04_multi_device_shift_3,win-blr,,,Audit,Lateral logon #11
+case_04_multi_device_shift_s04_win_00012,12,2026-07-04 11:34,bob,10.20.1.10,sess_case_04_multi_device_shift_3,win-blr,,,Audit,Lateral logon #12

@@ -1,0 +1,7 @@
+event_id,seq_id,timestamp,user,ip,session_id,host,request_id,role,external_ref_utc,untrusted_hint_utc,dst_ip,dst_port,action,message
+case_05_noisy_outliers_s05_fw_00001,1,2026-07-05 14:40:50,netops,10.20.1.10,sess_case_05_noisy_outliers_1,fw-05,,,2026-07-05T14:00:01+00:00,,198.51.100.10,443,ALLOW,Packet inspection #1
+case_05_noisy_outliers_s05_fw_00002,2,2026-07-05 14:41:10,netops,10.20.1.10,sess_case_05_noisy_outliers_1,fw-05,,,2026-07-05T14:00:21+00:00,,198.51.100.10,443,ALLOW,Packet inspection #2
+case_05_noisy_outliers_s05_fw_00003,3,2026-07-05 14:41:30,netops,10.20.1.10,sess_case_05_noisy_outliers_1,fw-05,,,2026-07-05T14:00:40+00:00,,198.51.100.10,443,ALLOW,Packet inspection #3
+case_05_noisy_outliers_s05_fw_00004,4,2026-07-05 14:41:50,netops,10.20.1.10,sess_case_05_noisy_outliers_1,fw-05,,,2026-07-05T14:07:00+00:00,,198.51.100.10,443,ALLOW,Packet inspection #4
+case_05_noisy_outliers_s05_fw_00005,5,2026-07-05 14:42:10,netops,10.20.1.10,sess_case_05_noisy_outliers_1,fw-05,,,,2026-07-05T14:17:59+00:00,198.51.100.10,443,ALLOW,Packet inspection #5
+case_05_noisy_outliers_s05_fw_00006,6,2026-07-05 14:42:30,netops,10.20.1.10,sess_case_05_noisy_outliers_2,fw-05,,,2026-07-05T14:01:41+00:00,,198.51.100.10,443,ALLOW,Packet inspection #6

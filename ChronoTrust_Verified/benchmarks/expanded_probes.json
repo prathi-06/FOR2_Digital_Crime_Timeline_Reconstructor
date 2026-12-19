@@ -1,0 +1,172 @@
+{
+  "sweep": {
+    "seeds": 250,
+    "directed_checks": 338480,
+    "unknown_bounds": 3721
+  },
+  "adversarial": {
+    "bound_through_conflict": {
+      "2": [
+        "2032-08-02T00:00:00+00:00",
+        "2032-08-02T00:00:11+00:00"
+      ]
+    },
+    "skipped_witness_loses_edge": true,
+    "impossible": [
+      "impossible_order"
+    ],
+    "cycle": [
+      "order_cycle"
+    ]
+  },
+  "shifts": [
+    {
+      "periods": [
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          24
+        ]
+      ],
+      "offsets": [],
+      "contained": 0,
+      "total": 64,
+      "correct": false
+    },
+    {
+      "periods": [
+        [
+          62,
+          0
+        ],
+        [
+          2,
+          24
+        ]
+      ],
+      "offsets": [
+        0.0
+      ],
+      "contained": 64,
+      "total": 64,
+      "correct": false
+    },
+    {
+      "periods": [
+        [
+          2,
+          24
+        ],
+        [
+          62,
+          0
+        ]
+      ],
+      "offsets": [
+        0.0
+      ],
+      "contained": 64,
+      "total": 64,
+      "correct": false
+    },
+    {
+      "periods": [
+        [
+          31,
+          0
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          31,
+          0
+        ]
+      ],
+      "offsets": [
+        0.0
+      ],
+      "contained": 64,
+      "total": 64,
+      "correct": false
+    },
+    {
+      "periods": [
+        [
+          3,
+          0
+        ],
+        [
+          61,
+          -23
+        ],
+        [
+          5,
+          130
+        ]
+      ],
+      "offsets": [
+        -23.0,
+        130.0
+      ],
+      "contained": 69,
+      "total": 69,
+      "correct": false
+    },
+    {
+      "periods": [
+        [
+          62,
+          0
+        ],
+        [
+          2,
+          95
+        ]
+      ],
+      "offsets": [
+        0.0,
+        95.0
+      ],
+      "contained": 64,
+      "total": 64,
+      "correct": true
+    },
+    {
+      "periods": [
+        [
+          25,
+          0
+        ],
+        [
+          2,
+          120
+        ],
+        [
+          38,
+          -93
+        ]
+      ],
+      "offsets": [
+        0.0,
+        120.0,
+        -93.0
+      ],
+      "contained": 65,
+      "total": 65,
+      "correct": true
+    }
+  ],
+  "sampling": {
+    "actual_population": 5895,
+    "reported_population": 9900,
+    "target_B": 96.18320610687023,
+    "average_B": 300.0,
+    "min_B": 300,
+    "max_B": 300
+  }
+}

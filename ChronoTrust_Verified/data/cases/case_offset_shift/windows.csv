@@ -1,0 +1,15 @@
+event_id,RecordNumber,TimeCreated,Computer,EventID,AccountName,IpAddress,SessionId,RequestId,EventType,server_ack_utc,untrusted_hint_utc,Message
+ev_off_win_001,1,06/16/2026 08:00:26 AM,win-nyc,4624,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:00:16+00:00,,Logon attempt for eve
+ev_off_win_002,2,06/16/2026 08:00:52 AM,win-nyc,4688,eve,192.168.10.5,sess-o1,,Audit,,,Process spawned: cmd.exe
+ev_off_win_003,3,06/16/2026 08:01:20 AM,win-nyc,4624,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:01:08+00:00,,Admin shell session started
+ev_off_win_004,4,06/16/2026 08:01:52 AM,win-nyc,4657,eve,192.168.10.5,sess-o1,,Audit,,,Registry key modified
+ev_off_win_005,5,06/16/2026 08:02:20 AM,win-nyc,5156,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:02:10+00:00,,DB client handshake
+ev_off_win_006,6,06/16/2026 08:02:52 AM,win-nyc,4698,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:09:41+00:00,,Scheduled task queried
+ev_off_win_007,7,06/16/2026 08:03:22 AM,win-nyc,4663,eve,192.168.10.5,sess-o1,,Audit,,2026-06-16T09:18:10+00:00,Temp file written
+ev_off_win_008,8,06/16/2026 08:03:52 AM,win-nyc,5140,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:03:41+00:00,,Network share accessed
+ev_off_win_009,9,06/16/2026 05:03:35 AM,win-nyc,4616,SYSTEM,127.0.0.1,sess-sys,,Security,,,The system time was changed from 2026-06-16T12:04:17Z to 2026-06-16T09:03:35Z
+ev_off_win_010,10,06/16/2026 05:03:50 AM,win-nyc,4769,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:04:22+00:00,,Kerberos ticket renewed
+ev_off_win_011,11,06/16/2026 05:04:45 AM,win-nyc,4719,eve,192.168.10.5,sess-o1,,Audit,,,Audit policy verified
+ev_off_win_012,12,06/16/2026 05:05:30 AM,win-nyc,1102,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:06:00+00:00,,Security log archived
+ev_off_win_013,13,06/16/2026 05:06:35 AM,win-nyc,4634,eve,192.168.10.5,sess-o1,,Audit,2026-06-16T09:07:07+00:00,,User eve logged off
+ev_off_win_014,14,06/16/2026 05:08:10 AM,win-nyc,1001,SYSTEM,192.168.10.5,sess-bg,,Audit,,,Background defender scan completed

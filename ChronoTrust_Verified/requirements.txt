@@ -1,0 +1,9 @@
+streamlit>=1.56,<2
+plotly>=5.20,<7
+pandas>=2.1,<4
+numpy>=1.26
+PyYAML>=6.0.1
+networkx>=3.2
+tzdata>=2024.1
+pytest>=8
+requests>=2.31

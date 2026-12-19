@@ -1,0 +1,30 @@
+[
+  {
+    "event_id": "case_07_contradictions_mail_001",
+    "sent_at": "2026-07-07T11:00:20Z",
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "mail-07",
+    "request_id": "req-7-imp",
+    "role": "response",
+    "sender": "soc@corp.local",
+    "recipient": "admin@corp.local",
+    "subject": "Alert",
+    "message": "Receipt sent"
+  },
+  {
+    "event_id": "case_07_contradictions_mail_002",
+    "sent_at": "2026-07-07T11:08:40Z",
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "mail-07",
+    "request_id": "req-7-cyc1",
+    "role": "response",
+    "sender": "soc@corp.local",
+    "recipient": "admin@corp.local",
+    "subject": "Alert",
+    "message": "Cycle C"
+  }
+]

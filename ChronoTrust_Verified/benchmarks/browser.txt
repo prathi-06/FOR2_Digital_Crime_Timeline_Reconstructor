@@ -1,0 +1,9 @@
+Malformed file rejected
+Form ready
+Timeline, pagination, inspector, clocks, contradictions, descriptive validation OK
+Download chronotrust.csv 74556
+Download investigation.html 210738
+Download manifest.csv 42135
+Isolation and untrusted defaults OK
+Explicit anchor approval is limited to its selected file
+Public logs open without scoring

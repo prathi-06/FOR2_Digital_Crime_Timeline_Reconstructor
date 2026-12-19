@@ -1,0 +1,3 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_12_clean_control_b_s12_px_00001,2026-07-12T07:00:00Z,clean,10.20.1.10,sess_case_12_clean_control_b_1,px-c,,,GET,/api,200,Routine GET #1
+case_12_clean_control_b_s12_px_00002,2026-07-12T07:00:30Z,clean,10.20.1.10,sess_case_12_clean_control_b_1,px-c,,,GET,/api,200,Routine GET #2

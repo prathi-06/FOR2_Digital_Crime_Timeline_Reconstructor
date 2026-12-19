@@ -1,0 +1,7 @@
+event_id,RecordNumber,TimeCreated,AccountName,IpAddress,SessionId,Computer,RequestId,role,EventID,server_ack_utc,EventType,Message
+case_01_unauth_access_s01_win_00001,1,07/01/2026 06:00:25 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:00:11+00:00,Audit,RDP logon / privilege #1
+case_01_unauth_access_s01_win_00002,2,07/01/2026 06:00:50 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:00:36+00:00,Audit,RDP logon / privilege #2
+case_01_unauth_access_s01_win_00003,3,07/01/2026 06:01:15 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:01:01+00:00,Audit,RDP logon / privilege #3
+case_01_unauth_access_s01_win_00004,4,07/01/2026 04:00:40 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4616,2026-07-01T08:01:26+00:00,Audit,System time was changed (EventID 4616)
+case_01_unauth_access_s01_win_00005,5,07/01/2026 04:01:05 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:01:51+00:00,Audit,RDP logon / privilege #5
+case_01_unauth_access_s01_win_00006,6,07/01/2026 04:01:30 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,2026-07-01T08:02:16+00:00,Audit,RDP logon / privilege #6

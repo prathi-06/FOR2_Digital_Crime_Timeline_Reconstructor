@@ -1,0 +1,22 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_08_dst_tz_ambiguity_s08_px_00001,03/04/2026 04:45:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,px-amb,,,GET,/api,200,Ambiguous date check #1
+case_08_dst_tz_ambiguity_s08_px_00002,11/01/2026 04:46:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,px-amb,,,GET,/api,200,Ambiguous date check #2
+case_08_dst_tz_ambiguity_s08_px_00003,11/01/2026 04:47:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,px-amb,,,GET,/api,200,Ambiguous date check #3
+case_08_dst_tz_ambiguity_s08_px_00004,11/01/2026 04:48:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,px-amb,,,GET,/api,200,Ambiguous date check #4
+case_08_dst_tz_ambiguity_s08_px_00005,11/01/2026 04:49:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,px-amb,,,GET,/api,200,Ambiguous date check #5
+case_08_dst_tz_ambiguity_s08_px_00006,11/01/2026 04:50:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,px-amb,,,GET,/api,200,Ambiguous date check #6
+case_08_dst_tz_ambiguity_s08_px_00007,11/01/2026 04:51:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,px-amb,,,GET,/api,200,Ambiguous date check #7
+case_08_dst_tz_ambiguity_s08_px_00008,11/01/2026 04:52:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,px-amb,,,GET,/api,200,Ambiguous date check #8
+case_08_dst_tz_ambiguity_s08_px_00009,11/01/2026 04:53:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,px-amb,,,GET,/api,200,Ambiguous date check #9
+case_08_dst_tz_ambiguity_s08_px_00010,11/01/2026 04:54:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,px-amb,,,GET,/api,200,Ambiguous date check #10
+case_08_dst_tz_ambiguity_s08_px_00011,11/01/2026 04:55:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_3,px-amb,,,GET,/api,200,Ambiguous date check #11
+case_08_dst_tz_ambiguity_s08_px_00012,11/01/2026 04:56:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_3,px-amb,,,GET,/api,200,Ambiguous date check #12
+case_08_dst_tz_ambiguity_s08_px_00013,11/01/2026 04:57:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_3,px-amb,,,GET,/api,200,Ambiguous date check #13
+case_08_dst_tz_ambiguity_s08_px_00014,11/01/2026 04:58:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_3,px-amb,,,GET,/api,200,Ambiguous date check #14
+case_08_dst_tz_ambiguity_s08_px_00015,11/01/2026 04:59:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_3,px-amb,,,GET,/api,200,Ambiguous date check #15
+case_08_dst_tz_ambiguity_s08_px_00016,11/01/2026 05:00:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_4,px-amb,,,GET,/api,200,Ambiguous date check #16
+case_08_dst_tz_ambiguity_s08_px_00017,11/01/2026 05:01:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_4,px-amb,,,GET,/api,200,Ambiguous date check #17
+case_08_dst_tz_ambiguity_s08_px_00018,11/01/2026 05:02:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_4,px-amb,,,GET,/api,200,Ambiguous date check #18
+case_08_dst_tz_ambiguity_s08_px_00019,11/01/2026 05:03:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_4,px-amb,,,GET,/api,200,Ambiguous date check #19
+case_08_dst_tz_ambiguity_s08_px_00020,11/01/2026 05:04:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_4,px-amb,,,GET,/api,200,Ambiguous date check #20
+case_08_dst_tz_ambiguity_s08_px_00021,11/01/2026 05:05:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_5,px-amb,,,GET,/api,200,Ambiguous date check #21

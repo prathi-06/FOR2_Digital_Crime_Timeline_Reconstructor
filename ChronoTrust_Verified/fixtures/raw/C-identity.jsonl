@@ -1,0 +1,6 @@
+{"sequence": 1, "time": "2026-10-13T14:44:42+05:30", "message": "Device registered", "request_id": "C-req-1", "session": "C-session", "server_time": "2026-10-13T09:15:12+00:00"}
+{"sequence": 2, "time": "2026-10-13T14:45:42+05:30", "message": "Sign-in accepted", "request_id": "C-req-2", "session": "C-session", "server_time": null}
+{"sequence": 3, "time": "2026-10-13T14:46:42+05:30", "message": "Token issued", "request_id": "C-req-3", "session": "C-session", "server_time": null}
+{"sequence": 4, "time": "2026-10-13T14:47:42+05:30", "message": "Policy checked", "request_id": "C-req-4", "session": "C-session", "server_time": null}
+{"sequence": 5, "time": "2026-10-13T14:48:42+05:30", "message": "Token refreshed", "request_id": "C-req-5", "session": "C-session", "server_time": null}
+{"sequence": 6, "time": "2026-10-13T14:49:42+05:30", "message": "Session revoked", "request_id": "C-req-6", "session": "C-session", "server_time": "2026-10-13T09:20:12+00:00"}

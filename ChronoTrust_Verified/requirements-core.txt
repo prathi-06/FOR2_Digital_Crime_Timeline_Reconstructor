@@ -1,0 +1,6 @@
+pandas>=2.1.0
+numpy>=1.26.0
+PyYAML>=6.0.1
+networkx>=3.2
+tzdata>=2024.1
+pytest>=8.0.0

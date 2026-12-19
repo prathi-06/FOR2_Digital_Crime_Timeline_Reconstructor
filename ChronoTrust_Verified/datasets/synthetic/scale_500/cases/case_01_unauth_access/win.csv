@@ -1,0 +1,28 @@
+event_id,RecordNumber,TimeCreated,AccountName,IpAddress,SessionId,Computer,RequestId,role,EventID,server_ack_utc,EventType,Message
+case_01_unauth_access_s01_win_00001,1,07/01/2026 06:00:25 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:00:11+00:00,Audit,RDP logon / privilege #1
+case_01_unauth_access_s01_win_00002,2,07/01/2026 06:00:50 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:00:36+00:00,Audit,RDP logon / privilege #2
+case_01_unauth_access_s01_win_00003,3,07/01/2026 06:01:15 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #3
+case_01_unauth_access_s01_win_00004,4,07/01/2026 06:01:40 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #4
+case_01_unauth_access_s01_win_00005,5,07/01/2026 06:02:05 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_1,dc-nyc-01,,,4624,2026-07-01T08:01:51+00:00,Audit,RDP logon / privilege #5
+case_01_unauth_access_s01_win_00006,6,07/01/2026 06:02:30 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #6
+case_01_unauth_access_s01_win_00007,7,07/01/2026 06:02:55 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #7
+case_01_unauth_access_s01_win_00008,8,07/01/2026 06:03:20 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #8
+case_01_unauth_access_s01_win_00009,9,07/01/2026 06:03:45 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,2026-07-01T08:03:31+00:00,Audit,RDP logon / privilege #9
+case_01_unauth_access_s01_win_00010,10,07/01/2026 06:04:10 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_2,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #10
+case_01_unauth_access_s01_win_00011,11,07/01/2026 06:04:35 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_3,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #11
+case_01_unauth_access_s01_win_00012,12,07/01/2026 06:05:00 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_3,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #12
+case_01_unauth_access_s01_win_00013,13,07/01/2026 06:05:25 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_3,dc-nyc-01,,,4624,2026-07-01T08:05:11+00:00,Audit,RDP logon / privilege #13
+case_01_unauth_access_s01_win_00014,14,07/01/2026 04:04:50 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_3,dc-nyc-01,,,4616,2026-07-01T08:05:36+00:00,Audit,System time was changed (EventID 4616)
+case_01_unauth_access_s01_win_00015,15,07/01/2026 04:05:15 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_3,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #15
+case_01_unauth_access_s01_win_00016,16,07/01/2026 04:05:40 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_4,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #16
+case_01_unauth_access_s01_win_00017,17,07/01/2026 04:06:05 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_4,dc-nyc-01,,,4624,2026-07-01T08:06:51+00:00,Audit,RDP logon / privilege #17
+case_01_unauth_access_s01_win_00018,18,07/01/2026 04:06:30 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_4,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #18
+case_01_unauth_access_s01_win_00019,19,07/01/2026 04:06:55 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_4,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #19
+case_01_unauth_access_s01_win_00020,20,07/01/2026 04:07:20 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_4,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #20
+case_01_unauth_access_s01_win_00021,21,07/01/2026 04:07:45 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_5,dc-nyc-01,,,4624,2026-07-01T08:08:31+00:00,Audit,RDP logon / privilege #21
+case_01_unauth_access_s01_win_00022,22,07/01/2026 04:08:10 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_5,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #22
+case_01_unauth_access_s01_win_00023,23,07/01/2026 04:08:35 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_5,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #23
+case_01_unauth_access_s01_win_00024,24,07/01/2026 04:09:00 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_5,dc-nyc-01,,,4624,,Audit,RDP logon / privilege #24
+case_01_unauth_access_s01_win_00025,25,07/01/2026 04:09:25 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_5,dc-nyc-01,,,4624,2026-07-01T08:10:11+00:00,Audit,RDP logon / privilege #25
+case_01_unauth_access_s01_win_00026,26,07/01/2026 04:09:50 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_6,dc-nyc-01,,,4624,2026-07-01T08:10:36+00:00,Audit,RDP logon / privilege #26
+case_01_unauth_access_s01_win_00027,27,07/01/2026 04:10:15 AM,jdoe,10.10.2.5,sess_case_01_unauth_access_6,dc-nyc-01,,,4624,2026-07-01T08:11:01+00:00,Audit,RDP logon / privilege #27

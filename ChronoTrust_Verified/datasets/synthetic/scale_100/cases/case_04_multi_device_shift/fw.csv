@@ -1,0 +1,4 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,dst_ip,dst_port,action,message
+case_04_multi_device_shift_s04_fw_00001,2026-07-04 06:00:20,bob,10.20.1.10,sess_case_04_multi_device_shift_1,fw-utc,,,198.51.100.10,443,ALLOW,Internal east-west flow #1
+case_04_multi_device_shift_s04_fw_00002,2026-07-04 06:00:45,bob,10.20.1.10,sess_case_04_multi_device_shift_1,fw-utc,,,198.51.100.10,443,ALLOW,Internal east-west flow #2
+case_04_multi_device_shift_s04_fw_00003,2026-07-04 06:01:10,bob,10.20.1.10,sess_case_04_multi_device_shift_1,fw-utc,,,198.51.100.10,443,ALLOW,Internal east-west flow #3

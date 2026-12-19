@@ -1,0 +1,840 @@
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -4,3 +4,6 @@
+ fixtures/raw/** -text
+ *.db binary
+ *.csv -text
++
++datasets/** -text
++baseline/** -text
+--- a/.gitignore
++++ b/.gitignore
+@@ -6,3 +6,5 @@
+ replay/
+ *.db-shm
+ *.db-wal
++
++datasets/uploads/
+--- a/app.py
++++ b/app.py
+@@ -392,6 +392,8 @@
+     has_default_key = default_key.is_file()
+     if not has_default_key:
+         _investigation_stats(db)
++        if path == PUBLIC_DB or UPLOADS_DIR in path.parents:
++            return
+     st.caption(
+         (
+             "Fixture evaluation · Hand-authored cases. These scores do not measure pipeline quality."
+@@ -457,7 +459,7 @@
+         "global_skew requires validated anchors. global_skew_ref keeps declared reference clocks at zero correction."
+     )
+     mode_note = (
+-        f"SAMPLED ({result['sample_size']:,} of {result['total_possible_pairs']:,} pairs, seed={result['sample_seed']})"
++        f"SAMPLED ({result['sample_size']:,} of {result['population_eligible_pairs']:,} pairs, seed={result['sample_seed']})"
+         if result.get("evaluation_mode") == "sampled"
+         else f"EXACT ({methods[0]['eligible_pairs']:,} eligible pairs)"
+     )
+@@ -466,7 +468,7 @@
+     )
+     if result.get("evaluation_mode") == "sampled":
+         st.warning(
+-            f"Sampled evaluation: {result['sample_size']:,} pairs drawn via stratified seeded sampling (seed={result['sample_seed']}) out of {result['total_possible_pairs']:,} total pairs. Results are estimates, not exhaustive."
++            f"Sampled evaluation: {result['sample_size']:,} pairs drawn via stratified seeded sampling (seed={result['sample_seed']}) out of {result['population_eligible_pairs']:,} eligible pairs. Results are estimates."
+         )
+     fig = go.Figure()
+     for k, color in [
+@@ -610,7 +612,7 @@
+     heading("New Investigation · Live Evidence Import")
+     st.caption(
+         "Upload CSV, JSON, or JSONL evidence files. Uploaded content is validated and hashed without code execution. "
+-        "Timestamps, sequence numbers, and anchors are never automatically trusted unless you explicitly opt in."
++        "Enable trust only with independent support. An approved offset can extend past the last anchor."
+     )
+     case_name = st.text_input("Investigation / Case ID", value="live_case_01")
+     uploaded = st.file_uploader(
+@@ -623,13 +625,12 @@
+         return
+ 
+     previews = []
+-    raw_map = {}
++
+     for up in uploaded:
+         raw_bytes = up.getvalue()
+         try:
+             prev = validate_and_preview_upload(up.name, raw_bytes)
+-            previews.append((up.name, prev))
+-            raw_map[up.name] = raw_bytes
++            previews.append((up.name, prev, raw_bytes))
+         except ValueError as exc:
+             st.error(f"Rejected '{up.name}': {exc}")
+             return
+@@ -638,7 +639,9 @@
+     files_and_configs = []
+     approved_fields = {}
+ 
+-    for idx, (orig_name, prev) in enumerate(previews, start=1):
++    for ordinal, (orig_name, prev, payload) in enumerate(previews, start=1):
++        # Bind trust decisions to the selected content, even after a removal or reorder.
++        idx = f"{ordinal}_{prev.sha256}_{hashlib.sha256(orig_name.encode()).hexdigest()}"
+         with st.container(border=True):
+             st.html(
+                 f"<strong>{text(prev.safe_filename)}</strong> &nbsp; · &nbsp; {text(prev.file_format.upper())} "
+@@ -647,7 +650,7 @@
+             table(prev.preview_rows)
+             cols = prev.columns
+             c1, c2, c3 = st.columns(3)
+-            sid = c1.text_input("Source ID", value=f"src_{idx}_{Path(prev.safe_filename).stem[:16]}", key=f"li_sid_{idx}")
++            sid = c1.text_input("Source ID", value=f"src_{ordinal}_{Path(prev.safe_filename).stem[:16]}", key=f"li_sid_{idx}")
+             stype = c2.text_input("Source category", value="uploaded_log", key=f"li_stype_{idx}")
+             tz_choice = c3.selectbox(
+                 "Timezone (select None if unknown)",
+@@ -673,7 +676,7 @@
+                 fmt_selected = [*fmt_selected, custom_fmt.strip()]
+ 
+             c7, c8, c9 = st.columns(3)
+-            gran_s = c7.number_input("Granularity (seconds)", min_value=0.000001, value=1.0, key=f"li_gran_{idx}")
++            gran_s = c7.number_input("Granularity (seconds)", min_value=0.000001, value=1.0, format="%.6f", key=f"li_gran_{idx}")
+             rounding = c8.selectbox("Rounding", ["floor", "round", "ceil"], index=0, key=f"li_rnd_{idx}")
+             seq_field = c9.selectbox("Optional sequence field", ["(none)", *cols], index=0, key=f"li_seqf_{idx}")
+ 
+@@ -688,13 +691,19 @@
+                 default=[],
+                 key=f"li_anc_{idx}",
+             )
++            approved_here = []
+             for af in anc_fields:
+                 a1, a2, a3 = st.columns([2, 1, 1])
+                 approve_af = a1.checkbox(f"Approve '{af}' in anchor policy", value=False, key=f"li_ap_{idx}_{af}")
+                 dmin = a2.number_input(f"Delay min (s) · {af}", value=0.0, key=f"li_dmin_{idx}_{af}")
+                 dmax = a3.number_input(f"Delay max (s) · {af}", value=3.0, key=f"li_dmax_{idx}_{af}")
+                 if approve_af:
+-                    approved_fields[af] = {"delay_min_s": float(dmin), "delay_max_s": float(dmax)}
++                    limits = {"delay_min_s": float(dmin), "delay_max_s": float(dmax)}
++                    if dmin > dmax or (af in approved_fields and limits != approved_fields[af]):
++                        st.error("Use ordered, consistent delay limits for each approved field name.")
++                        return
++                    approved_fields[af] = limits
++                    approved_here.append(af)
+ 
+             ent_fields = {}
+             with st.expander("Optional entity & event-code mappings"):
+@@ -716,7 +725,7 @@
+ 
+             files_and_configs.append(
+                 (
+-                    raw_map[orig_name],
++                    payload,
+                     {
+                         "original_filename": orig_name,
+                         "source_id": sid,
+@@ -729,7 +738,7 @@
+                         "sequence_field": None if seq_field == "(none)" else seq_field,
+                         "sequence_trusted": bool(seq_trusted),
+                         "reference_clock": bool(ref_clock),
+-                        "eligible_anchor_fields": anc_fields,
++                        "eligible_anchor_fields": approved_here,
+                         "message_field": msg_field,
+                         "event_id_field": None if ev_id_col == "(auto)" else ev_id_col,
+                         "role_field": None if role_col == "(none)" else role_col,
+@@ -760,8 +769,7 @@
+                 },
+                 schema_path=ROOT / "schema.sql",
+             )
+-            st.session_state.db_path = res["db_path"]
+-            st.session_state.workspace_mode = "Inspect Investigation"
++            st.session_state.pending_investigation = res["db_path"]
+             st.success(
+                 f"Reconstructed {res['event_count']} events across {res['source_count']} sources in {res['elapsed_s']:.3f}s -> {res['db_path']}"
+             )
+@@ -771,6 +779,9 @@
+ 
+ 
+ def main():
++    if next_path := st.session_state.pop("pending_investigation", None):
++        st.session_state.db_path = next_path
++        st.session_state.workspace_mode = "Inspect Investigation"
+     with st.sidebar:
+         st.html("""<div class="brand"><div>Chrono<span>Trust</span></div></div>""")
+         workspace_mode = st.radio(
+@@ -891,7 +902,7 @@
+     tag = (
+         "Fixture demo"
+         if fixture
+-        else "ChronoTrust Final"
++        else "Synthetic · 68 events"
+         if path == REAL
+         else "Pipeline database"
+     )
+@@ -1099,7 +1110,7 @@
+         st.caption(
+             f"Selected sources · {count} of {len(ids)} events eligible for CSV. Timeline filters apply to the chart and its tables only."
+         )
+-        st.caption("Synthetic evidence · Read-only SQLite")
++        st.caption("Evidence snapshot · Read-only SQLite")
+ 
+ 
+ if __name__ == "__main__":
+--- a/eval/baselines.py
++++ b/eval/baselines.py
+@@ -107,15 +107,15 @@
+ 
+ 
+ def _reachability_map(graph):
+-    """Compute transitive descendant sets for every event node in one reverse-topological pass."""
++    """Pack event descendants in integer bits to avoid quadratic Python sets."""
++    bits = {i: 1 << n for n, i in enumerate(v for v in graph if isinstance(v, str))}
+     reach = {}
+     for node in reversed(list(nx.topological_sort(graph))):
+-        s = set()
++        mask = 0
+         for nxt in graph.successors(node):
+-            s.add(nxt)
+-            s.update(reach[nxt])
+-        reach[node] = s
+-    return reach
++            mask |= bits.get(nxt, 0) | reach[nxt]
++        reach[node] = mask
++    return reach, bits
+ 
+ 
+ def directions(db, method, groups, corrections):
+@@ -126,17 +126,17 @@
+             raise ValueError("Mixed case comparison")
+         if method == "chronotrust":
+             graph, blocked = partial_order(db, ids)
+-            reach = _reachability_map(graph)
++            reach, bits = _reachability_map(graph)
+             # Topological iteration lets us traverse just once per left event.
+             ids = [i for i in nx.topological_sort(graph) if i in db.events] + [
+                 i for i in ids if i not in graph
+             ]
+         for n, a in enumerate(ids):
+             if method == "chronotrust":
+-                after = (reach[a] - blocked[a]) if a in reach else set()
++                after = reach.get(a, 0)
+             for b in ids[n + 1 :]:
+                 if method == "chronotrust":
+-                    direction = -1 if b in after else 0
++                    direction = -1 if after & bits.get(b, 0) and b not in blocked[a] else 0
+                 elif a in values and b in values:
+                     direction = (values[a] > values[b]) - (values[a] < values[b])
+                 else:
+@@ -150,12 +150,12 @@
+     for case_ids, pairs in sampled_pairs_by_case:
+         if method == "chronotrust":
+             graph, blocked = partial_order(db, case_ids)
+-            reach = _reachability_map(graph)
++            reach, bits = _reachability_map(graph)
+         for a, b in pairs:
+             if method == "chronotrust":
+-                if a in reach and b in reach[a] and b not in blocked[a]:
++                if reach.get(a, 0) & bits.get(b, 0) and b not in blocked[a]:
+                     direction = -1
+-                elif b in reach and a in reach[b] and a not in blocked[b]:
++                elif reach.get(b, 0) & bits.get(a, 0) and a not in blocked[b]:
+                     direction = 1
+                 else:
+                     direction = 0
+--- a/eval/evaluate.py
++++ b/eval/evaluate.py
+@@ -24,47 +24,73 @@
+ 
+ 
+ def _sample_eligible_pairs(cases, times, sample_size, seed):
+-    """Stratified seeded sampling of non-tie within-case pairs when exhaustive scoring is infeasible."""
++    """Equal inclusion probability over eligible pairs, even with unequal tie rates.
++
++    Systematic randomized rounding assigns exactly n slots proportional to
++    eligible case sizes. Sample distinct eligible ranks in each case. Prefix
++    sums count later partners excluding time OR rank ties by inclusion-exclusion.
++    """
++    from bisect import bisect_right
++    from collections import Counter
++
++    if sample_size < 1:
++        raise ValueError("Sample size must be positive")
+     rng = random.Random(seed)
+-    eligible_counts = {}
+-    total_possible = 0
+-    for cid, ids in cases.items():
+-        n = len(ids)
+-        eligible_counts[cid] = n * (n - 1) // 2
+-        total_possible += eligible_counts[cid]
+-
+-    sampled_by_case = []
+-    actual_sampled = 0
+-    for cid, ids in sorted(cases.items()):
+-        n = len(ids)
+-        if n < 2:
+-            continue
+-        quota = max(1, round(sample_size * (eligible_counts[cid] / max(1, total_possible))))
+-        quota = min(quota, eligible_counts[cid])
+-        seen = set()
++    strata = []
++    total = 0
++    for case in sorted(cases):
++        ids = sorted(cases[case])
++        ts, ranks, joint = Counter(), Counter(), Counter()
++        counts = []
++        for j, i in enumerate(reversed(ids)):
++            t, r = times[i]
++            counts.append(j - ts[t] - ranks[r] + joint[t, r])
++            ts[t] += 1
++            ranks[r] += 1
++            joint[t, r] += 1
++        prefix = [0]
++        for v in reversed(counts):
++            prefix.append(prefix[-1] + v)
++        strata.append((ids, prefix))
++        total += prefix[-1]
++    target = min(total, sample_size)
++    carry = rng.randrange(total) if total else 0
++    out = []
++    for ids, prefix in strata:
++        quota, carry = divmod(carry + target * prefix[-1], total or 1)
+         pairs = []
+-        attempts = 0
+-        max_attempts = quota * 20
+-        while len(pairs) < quota and attempts < max_attempts:
+-            attempts += 1
+-            i = rng.randrange(n)
+-            j = rng.randrange(n)
+-            if i == j:
+-                continue
+-            if i > j:
+-                i, j = j, i
+-            if (i, j) in seen:
+-                continue
+-            a, b = ids[i], ids[j]
+-            ta, ra = times[a]
+-            tb, rb = times[b]
+-            if ta == tb or ra == rb:
+-                continue
+-            seen.add((i, j))
+-            pairs.append((a, b))
+-        actual_sampled += len(pairs)
+-        sampled_by_case.append((ids, pairs))
+-    return sampled_by_case, total_possible, actual_sampled
++        prev = None
++        for rank in sorted(rng.sample(range(prefix[-1]), quota)):
++            row = bisect_right(prefix, rank) - 1
++            if prev != row:
++                prev = row
++                a = ids[row]
++                ta, ra = times[a]
++                partners = None
++                if prefix[row + 1] - prefix[row] != len(ids) - row - 1:
++                    partners = [
++                        b
++                        for b in ids[row + 1 :]
++                        if times[b][0] != ta and times[b][1] != ra
++                    ]
++            j = rank - prefix[row]
++            pairs.append((a, partners[j] if partners is not None else ids[row + 1 + j]))
++        out.append((ids, pairs))
++    return out, total, target
++
++
++def _participating(cases, times):
++    from collections import Counter
++
++    for ids in cases.values():
++        ts = Counter(times[i][0] for i in ids)
++        ranks = Counter(times[i][1] for i in ids)
++        both = Counter(times[i] for i in ids)
++        yield [
++            i
++            for i in ids
++            if len(ids) > ts[times[i][0]] + ranks[times[i][1]] - both[times[i]]
++        ]
+ 
+ 
+ def evaluate(db, truth, *, max_exact_pairs=250_000, sample_size=50_000, sample_seed=42):
+@@ -78,11 +104,13 @@
+         cases[c].append(i)
+     total_possible_pairs = sum(len(v) * (len(v) - 1) // 2 for v in cases.values())
+     max_case_events = max((len(v) for v in cases.values()), default=0)
+-    use_sampling = max_exact_pairs is not None and total_possible_pairs > max_exact_pairs
++    use_sampling = (
++        max_exact_pairs is not None and total_possible_pairs > max_exact_pairs
++    )
+     sampled_by_case = None
+     actual_sampled = total_possible_pairs
+     if use_sampling:
+-        sampled_by_case, total_possible_pairs, actual_sampled = _sample_eligible_pairs(
++        sampled_by_case, population, actual_sampled = _sample_eligible_pairs(
+             cases, times, sample_size, sample_seed
+         )
+     rows = []
+@@ -175,6 +203,15 @@
+         sample_size=actual_sampled if use_sampling else None,
+         sample_seed=sample_seed if use_sampling else None,
+         total_possible_pairs=total_possible_pairs,
++        population_eligible_pairs=population
++        if use_sampling
++        else rows[0]["eligible_pairs"],
++        pairs_scored=rows[0]["eligible_pairs"],
++        events_in_scored_pairs=(
++            len({i for _, pairs in sampled_by_case for pair in pairs for i in pair})
++            if use_sampling
++            else sum(len(paired) for paired in _participating(cases, times))
++        ),
+         truth_segments=len(truth.get("segments", [])),
+         methods=rows,
+         pipeline_runs=[
+@@ -199,9 +236,16 @@
+     )
+     p.add_argument("--db", default="data/chronotrust.db")
+     p.add_argument("--truth", default="data/ground_truth.json")
++    p.add_argument(
++        "--exact", action="store_true", help="Score every eligible within-case pair"
++    )
+     args = p.parse_args()
+     try:
+-        result = run(read_db(args.db), args.truth)
++        result = evaluate(
++            read_db(args.db),
++            json.loads(Path(args.truth).read_bytes()),
++            max_exact_pairs=None if args.exact else 250_000,
++        )
+     except (
+         OSError,
+         sqlite3.Error,
+--- a/export/report.py
++++ b/export/report.py
+@@ -47,7 +47,7 @@
+     <style>body{font:15px/1.5 system-ui;color:#162537;margin:4%}h2{margin-top:32px;color:#00675e}
+     div{overflow:auto}td,th{vertical-align:top;padding:8px;text-align:left;border-bottom:1px solid #cbd6dc}
+     th{background:#edf3f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}article{border-top:1px solid #95a6ba}
+-    </style><body><strong>CHRONOTRUST · SYNTHETIC EVIDENCE</strong>""",
++    </style><body><strong>CHRONOTRUST · EVIDENCE REVIEW</strong>""",
+         f"<h1>{h(case)}</h1><p>{'Fixture demo' if fixture else 'Pipeline database'} · {len(sources)} sources · {len(ids)} events · {len(anchors)} validated anchors · {len(segments)} segments · {len(flags)} flags</p>",
+         f"<p>{sum(not db.spans(i) for i in ids)} without final bounds. {sum(db.events[i].get('clock_status') == 'conflicting' for i in ids)} conflicting events. Scope includes all events from selected sources. Linked records from other sources are included for flag context.</p>",
+         table(
+@@ -90,6 +90,7 @@
+     ]
+     if results:
+         parts += [
++            (f"<p>Sampled ordering estimates from {results['sample_size']} of {results['population_eligible_pairs']} eligible pairs, seed {results['sample_seed']}.</p>" if results.get("evaluation_mode") == "sampled" else "<p>Exhaustive pair evaluation.</p>"),
+             "<h2>Validation · entire database</h2><p>Rates are fractions. Dashes indicate unavailable metrics. Throughput measures evaluation only.</p>",
+             table(
+                 results["methods"] + [reference_row(results)],
+@@ -144,7 +145,7 @@
+             ),
+         ]
+     parts += [
+-        "<h2>Assumptions and limitations</h2><p>Read-only SQLite snapshot. Synthetic exercise only. Hashes are recorded values. JSON array entries may be reserialized and use one-based record indices. Policy-validated anchor counts can include outliers excluded from fitting. No independent verification of provenance. Intervals are half-open UTC alternatives. A representative estimate cannot establish order. Unbounded events can still have sequence constraints. Association alone establishes neither order nor cause. Exact flag matching and conservative abstention affect scores.</p>",
++        "<h2>Assumptions and limitations</h2><p>Read-only SQLite snapshot. Research prototype. Hashes are recorded values. JSON array entries may be reserialized and use one-based record indices. Policy-validated anchor counts can include outliers excluded from fitting. No independent verification of provenance. Intervals are half-open UTC alternatives. A representative estimate cannot establish order. Unbounded events can still have sequence constraints. Association alone establishes neither order nor cause. Exact flag matching and conservative abstention affect scores.</p>",
+         "<h2>Evidence references</h2>",
+     ]
+     for i in sorted(refs):
+--- a/ingest/live_import.py
++++ b/ingest/live_import.py
+@@ -82,6 +82,16 @@
+     preview_rows: list[dict[str, Any]]
+ 
+ 
++def _unique_keys(pairs):
++    if len(dict(pairs)) != len(pairs):
++        raise ValueError("Duplicate JSON key")
++    return dict(pairs)
++
++
++def _invalid_constant(value):
++    raise ValueError(f"Invalid JSON number {value}")
++
++
+ def validate_and_preview_upload(raw_name: str, raw_bytes: bytes, max_preview: int = 5) -> UploadedPreview:
+     """Validate uploaded bytes safely (no code execution) and extract preview rows."""
+     safe_name = sanitize_filename(raw_name)
+@@ -105,23 +115,30 @@
+     columns: list[str] = []
+ 
+     if file_format == "csv":
+-        reader = csv.reader(io.StringIO(text, newline=""))
++        try:
++            reader = iter(list(csv.reader(io.StringIO(text, newline=""), strict=True)))
++        except csv.Error as exc:
++            raise ValueError(f"Malformed CSV in {safe_name}: {exc}") from exc
+         try:
+             header = next(reader)
+         except StopIteration as exc:
+             raise ValueError(f"CSV file '{safe_name}' has no header row.") from exc
+-        columns = [str(c).strip() for c in header]
++        columns = list(header)
++        if len(set(columns)) != len(columns) or any(not c.strip() for c in columns):
++            raise ValueError("Duplicate or blank CSV column")
+         if not columns or any(not c for c in columns):
+             raise ValueError(f"CSV file '{safe_name}' has empty column names.")
+         for row in reader:
+             if not row or all(cell == "" for cell in row):
+                 continue
++            if len(row) != len(columns):
++                raise ValueError("CSV row width differs from header")
+             rows.append({columns[i]: (row[i] if i < len(row) else None) for i in range(len(columns))})
+         if not rows:
+             raise ValueError(f"CSV file '{safe_name}' contains no data records.")
+     elif file_format == "json":
+         try:
+-            data = json.loads(text)
++            data = json.loads(text, object_pairs_hook=_unique_keys, parse_constant=_invalid_constant)
+         except json.JSONDecodeError as exc:
+             raise ValueError(f"Invalid JSON in '{safe_name}': {exc}") from exc
+         if not isinstance(data, list) or not data or not all(isinstance(x, dict) for x in data):
+@@ -129,7 +146,7 @@
+         rows = data
+         col_set: list[str] = []
+         seen: set[str] = set()
+-        for r in rows[:50]:
++        for r in rows:
+             for k in r.keys():
+                 ks = str(k)
+                 if ks not in seen:
+@@ -141,7 +158,7 @@
+             if not line.strip():
+                 continue
+             try:
+-                obj = json.loads(line)
++                obj = json.loads(line, object_pairs_hook=_unique_keys, parse_constant=_invalid_constant)
+             except json.JSONDecodeError as exc:
+                 raise ValueError(f"Invalid JSON on line {idx} of '{safe_name}': {exc}") from exc
+             if not isinstance(obj, dict):
+@@ -151,7 +168,7 @@
+             raise ValueError(f"JSONL file '{safe_name}' contains no records.")
+         col_set = []
+         seen = set()
+-        for r in rows[:50]:
++        for r in rows:
+             for k in r.keys():
+                 ks = str(k)
+                 if ks not in seen:
+@@ -161,6 +178,8 @@
+     else:
+         raise ValueError(f"Unsupported format: {file_format}")
+ 
++    if not columns or any(not c.strip() for c in columns):
++        raise ValueError("At least one named field is required")
+     return UploadedPreview(
+         safe_filename=safe_name,
+         file_format=file_format,
+@@ -184,10 +203,10 @@
+         raise ValueError("At least one evidence file is required.")
+ 
+     safe_case = sanitize_identifier(case_name, fallback="live_case")
+-    inv_id = f"{safe_case}_{uuid.uuid4().hex[:8]}"
++    inv_id = f"{safe_case}_{uuid.uuid4().hex}"
+     inv_dir = Path(uploads_root) / inv_id
+     ev_dir = inv_dir / "evidence"
+-    ev_dir.mkdir(parents=True, exist_ok=True)
++    ev_dir.mkdir(parents=True, exist_ok=False)
+ 
+     sources_yaml: list[dict[str, Any]] = []
+     seen_sources: set[str] = set()
+@@ -197,16 +216,24 @@
+     for idx, (raw_bytes, cfg) in enumerate(files_and_configs, start=1):
+         preview = validate_and_preview_upload(cfg["original_filename"], raw_bytes)
+         fname = preview.safe_filename
+-        if fname in used_filenames:
+-            fname = f"{idx}_{fname}"
+-        used_filenames.add(fname)
++        serial = idx
++        while fname.casefold() in used_filenames:
++            fname = f"{serial}_{preview.safe_filename}"
++            serial += 1
++        used_filenames.add(fname.casefold())
++        if cfg.get("sequence_trusted") and not cfg.get("sequence_field"):
++            raise ValueError("Select a sequence field before trusting sequence order.")
+ 
+         dest_file = ev_dir / fname
+-        dest_file.write_bytes(raw_bytes)
++        with dest_file.open("xb") as out:
++            out.write(raw_bytes)
+ 
+         sid = sanitize_identifier(cfg.get("source_id") or f"src_{idx}", fallback=f"src_{idx}")
+-        if sid in seen_sources:
+-            sid = f"{sid}_{idx}"
++        base_sid = sid
++        serial = idx
++        while sid in seen_sources:
++            sid = f"{base_sid}_{serial}"
++            serial += 1
+         seen_sources.add(sid)
+ 
+         tz_val = cfg.get("tz") or None
+--- a/ingest/parser.py
++++ b/ingest/parser.py
+@@ -64,12 +64,12 @@
+ 
+     fmt = file_format.lower()
+     if fmt == "csv":
+-        raw_text_full = p.read_text(encoding="utf-8")
++        raw_text_full = p.read_text(encoding="utf-8-sig")
+         if not raw_text_full.strip():
+             return []
+         raw_lines = raw_text_full.splitlines()
+         records: list[RawRecord] = []
+-        with p.open("r", encoding="utf-8", newline="") as f:
++        with p.open("r", encoding="utf-8-sig", newline="") as f:
+             reader = csv.reader(f)
+             try:
+                 fieldnames = next(reader)
+@@ -93,7 +93,7 @@
+         return records
+ 
+     if fmt == "jsonl":
+-        raw_lines = p.read_text(encoding="utf-8").splitlines()
++        raw_lines = p.read_text(encoding="utf-8-sig").splitlines()
+         records = []
+         for idx, line in enumerate(raw_lines, start=1):
+             if not line.strip():
+@@ -105,7 +105,7 @@
+         return records
+ 
+     if fmt == "json":
+-        text = p.read_text(encoding="utf-8").strip()
++        text = p.read_text(encoding="utf-8-sig").strip()
+         if not text:
+             return []
+         data = json.loads(text)
+@@ -153,10 +153,13 @@
+     if rounding == "floor":
+         return utc_dt, utc_dt + g
+     if rounding == "round":
+-        half = timedelta(seconds=granularity_s / 2.0)
+-        return utc_dt - half, utc_dt + half
++        # Half-open nearest tick, on the microsecond lattice.
++        half = timedelta(microseconds=round(g.total_seconds() * 1e6) // 2)
++        return utc_dt - half, utc_dt - half + g
+     if rounding == "ceil":
+-        return utc_dt - g, utc_dt
++        # (t-g, t] expressed on datetime's discrete microsecond grid.
++        tick = timedelta(microseconds=1)
++        return utc_dt - g + tick, utc_dt + tick
+     raise ValueError(f"Unsupported rounding: {rounding}")
+ 
+ 
+@@ -179,6 +182,8 @@
+     for fmt in profile.timestamp_formats:
+         try:
+             dt = datetime.strptime(raw_str, fmt)
++            if fmt.endswith("Z") and raw_str.endswith("Z") and dt.tzinfo is None:
++                dt = dt.replace(tzinfo=timezone.utc)
+         except ValueError:
+             continue
+         if "%Y" not in fmt and "%y" not in fmt:
+--- a/ingest/pipeline.py
++++ b/ingest/pipeline.py
+@@ -78,6 +78,7 @@
+             )
+ 
+             records = read_source_records(src_path, profile.file_format)
++            seen_sequence = set()
+             for rec in records:
+                 fields = rec.fields
+                 ev_id_raw = fields.get(profile.event_id_field) if profile.event_id_field else None
+@@ -87,6 +88,10 @@
+                 seen_event_ids.add(event_id)
+ 
+                 seq_val = _parse_int_or_none(fields.get(profile.sequence_field)) if profile.sequence_field else None
++                if profile.sequence_trusted and seq_val is not None:
++                    if seq_val in seen_sequence:
++                        raise ValueError(f"Duplicate trusted sequence in {profile.source_id}. Disable sequence trust or supply unique values.")
++                    seen_sequence.add(seq_val)
+                 raw_ts = fields.get(profile.timestamp_field)
+                 ts_res = parse_and_normalize_timestamp(raw_ts, profile)
+ 
+--- a/ingest/profiles.py
++++ b/ingest/profiles.py
+@@ -98,6 +98,8 @@
+             dmax = float(bounds.get("delay_max_s", 0.0))
+         else:
+             dmin, dmax = 0.0, 0.0
++        if dmin > dmax:
++            raise ValueError("Invalid delay bounds")
+         approved_fields[str(field_name)] = (dmin, dmax)
+ 
+     correspondences: list[ApprovedCorrespondence] = []
+@@ -152,8 +154,8 @@
+             _validate_tz(tz, source_id)
+ 
+             granularity_s = float(s.get("granularity_s", 1.0))
+-            if granularity_s <= 0:
+-                raise ValueError(f"granularity_s must be > 0 in {source_id}")
++            if granularity_s < 0.000001:
++                raise ValueError(f"granularity_s must be at least one microsecond in {source_id}")
+ 
+             ts_formats = s.get("timestamp_formats")
+             if not ts_formats or not isinstance(ts_formats, list):
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -6,3 +6,4 @@
+ networkx>=3.2
+ tzdata>=2024.1
+ pytest>=8
++requests>=2.31
+--- a/trust/anchors.py
++++ b/trust/anchors.py
+@@ -60,7 +60,7 @@
+     ev_rows = {
+         row["event_id"]: dict(row)
+         for row in conn.execute(
+-            "SELECT event_id, source_id, sequence_value, local_time_naive, normalized_utc FROM events"
++            "SELECT event_id, source_id, sequence_value, local_time_naive, normalized_utc, clock_status FROM events"
+         ).fetchall()
+     }
+     norm_intervals: dict[str, list[tuple[datetime, datetime]]] = {}
+@@ -83,7 +83,7 @@
+     ) -> tuple[float | None, float | None, float | None]:
+         ev_db = ev_rows[ev_id]
+         ev_cands = norm_intervals.get(ev_id, [])
+-        if ev_db["normalized_utc"] is None or len(ev_cands) != 1:
++        if ev_db["clock_status"] == "conflicting" or ev_db["normalized_utc"] is None or len(ev_cands) != 1:
+             return None, None, None
+         local_e, local_l = ev_cands[0]
+         # True event UTC lies in [ref_earliest - dmax, ref_latest - dmin)
+@@ -162,7 +162,7 @@
+         ev_db = ev_rows[corr.source_event_id]
+         ref_db = ev_rows[corr.ref_event_id]
+         ref_cands = norm_intervals.get(corr.ref_event_id, [])
+-        if ref_db["normalized_utc"] is None or len(ref_cands) != 1:
++        if ref_db["clock_status"] == "conflicting" or ref_db["normalized_utc"] is None or len(ref_cands) != 1:
+             continue
+ 
+         ref_earliest, ref_latest = ref_cands[0]
+--- a/trust/ordering.py
++++ b/trust/ordering.py
+@@ -212,6 +212,9 @@
+                 g_int.add_node(ev["event_id"])
+ 
+             skip_pairs = inverted_undirected | impossible_pairs
++            # A witness with a blocked successor cannot justify early termination.
++            id_set = set(g_int)
++            blocked_witnesses = {i for pair in skip_pairs if pair <= id_set for i in pair}
+             spans = []
+             for ev in comparable_evs:
+                 eid = ev["event_id"]
+@@ -237,9 +240,11 @@
+                     if (
+                         min_valid_hi is not None
+                         and v_lo >= min_valid_hi
+-                        and (not skip_pairs or frozenset((witness_id, v_id)) not in skip_pairs)
+                     ):
+-                        break
++                        if witness_id not in blocked_witnesses:
++                            break
++                        if frozenset((witness_id, v_id)) not in skip_pairs:
++                            continue
+                     if skip_pairs and frozenset((u_id, v_id)) in skip_pairs:
+                         continue
+                     g_int.add_edge(u_id, v_id)
+@@ -293,7 +298,8 @@
+         g_dag = nx.DiGraph()
+         g_dag.add_nodes_from(G_order.nodes())
+         for u, v in G_order.edges():
+-            if any(u in scc and v in scc for scc in cycle_node_sets):
++            # Never propagate or assert a path through quarantined evidence.
++            if events_by_id[u]["clock_status"] == "conflicting" or events_by_id[v]["clock_status"] == "conflicting":
+                 continue
+             if frozenset((u, v)) in impossible_pairs or frozenset((u, v)) in inverted_undirected:
+                 continue
+@@ -385,6 +391,8 @@
+         # 5. Persist supported acyclic order edges (abstain within cycle SCCs)
+         # ------------------------------------------------------------------
+         for u, v, data in G_order.edges(data=True):
++            # Keep observed sequence constraints for the inspector. Scoring
++            # and bound propagation separately exclude conflicting endpoints.
+             if any(u in scc and v in scc for scc in cycle_node_sets):
+                 continue
+             if frozenset((u, v)) in impossible_pairs or frozenset((u, v)) in inverted_undirected:
+--- a/trust/segments.py
++++ b/trust/segments.py
+@@ -344,6 +344,51 @@
+     max_seq: int
+ 
+ 
++def _step_cuts(groups, policy):
++    """Cuts with independent, stable positions immediately on both sides.
++
++    Compare adjacent non-overlapping windows. An overlapping median can
++    halve a real step. Require a local discontinuity too, to avoid turning
++    a slow ramp into a run of short constant periods.
++    """
++    w = max(2, policy.min_anchors_per_segment)
++    limit = policy.max_anchor_iqr_s
++    points = [float(np.median([a.skew_s for a in group])) for _, group in groups]
++    cuts = []
++    for k in range(w, len(points) - w + 1):
++        if abs(points[k] - points[k-1]) <= limit:
++            continue
++        left, right = points[k-w:k], points[k:k+w]
++        if (max(left) - min(left) <= limit and max(right) - min(right) <= limit
++                and abs(float(np.median(left) - np.median(right))) > limit):
++            cuts.append(k)
++    return cuts
++
++
++def _stable_partition(anchors, policy):
++    groups = {}
++    for a in anchors:
++        groups.setdefault(a.sequence_value, []).append(a)
++    ordered = sorted(groups.items())
++    cuts = _step_cuts(ordered, policy)
++    if not cuts:
++        return None
++    result = []
++    start = 0
++    for end in cuts + [len(ordered)]:
++        if end - start < max(2, policy.min_anchors_per_segment):
++            return None
++        block = [a for _, group in ordered[start:end] for a in group]
++        fit = _evaluate_anchor_cluster(block, policy)
++        if not fit.ok or fit.rejected_outliers:
++            return None
++        if result and abs(fit.offset_s - result[-1].eval_res.offset_s) <= policy.max_anchor_iqr_s:
++            return None
++        result.append(_AnchorCluster(block, fit, ordered[start][0], ordered[end-1][0]))
++        start = end
++    return result
++
++
+ def _partition_anchors_dp(
+     ordered_anchors: list[AnchorCandidate],
+     policy: AnchorPolicy,
+@@ -366,13 +411,14 @@
+     # to local shift candidates where adjacent windows disagree, avoiding O(G^2) blowup.
+     if n_groups > 60:
+         w = max(2, policy.min_anchors_per_segment)
+-        cand_cuts: set[int] = {0, n_groups}
++        cand_cuts: set[int] = {0, n_groups, *_step_cuts(seq_groups, policy)}
+         win_meds = [
+             float(np.median([float(a.skew_s) for _, grp in seq_groups[k : k + w] for a in grp if a.skew_s is not None]))
+             for k in range(0, max(1, n_groups - w + 1))
+         ]
+         for k in range(len(win_meds) - 1):
+-            if abs(win_meds[k + 1] - win_meds[k]) > policy.max_anchor_iqr_s:
++            if (abs(win_meds[k + 1] - win_meds[k]) > policy.max_anchor_iqr_s
++                    or (k + w < len(win_meds) and abs(win_meds[k+w] - win_meds[k]) > policy.max_anchor_iqr_s)):
+                 for off in range(k, min(n_groups, k + w + 2)):
+                     cand_cuts.add(off)
+         cut_indices = sorted(cand_cuts)
+@@ -504,6 +550,8 @@
+                     )
+             continue
+ 
++        # Never assign a corrected time to a pre-existing timezone conflict.
++        ev_rows = [ev for ev in ev_rows if ev["clock_status"] != "conflicting"]
+         # Case 2: Non-reference source WITHOUT trusted sequence -> NEVER segment
+         if not profile.sequence_trusted:
+             ev_res = _evaluate_anchor_cluster(valid_anchors, policy)
+@@ -618,8 +666,8 @@
+             ev_res = _evaluate_anchor_cluster(part_anchors, policy)
+             # A majority fit may discard a sustained shift as a run of outliers.
+             # Require independent sequence positions, not two fields of one event.
+-            clusters = None
+-            if ev_res.ok and ev_res.rejected_outliers:
++            clusters = _stable_partition(part_anchors, policy)
++            if clusters is None and ev_res.ok and ev_res.rejected_outliers:
+                 rejected = {a.sequence_value for a, _ in ev_res.rejected_outliers}
+                 accepted = {a.sequence_value for a in part_anchors if a.anchor_id in ev_res.inlier_anchor_ids}
+                 run_length = 0

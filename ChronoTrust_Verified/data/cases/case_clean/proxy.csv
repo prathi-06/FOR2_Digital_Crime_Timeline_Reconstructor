@@ -1,0 +1,7 @@
+event_id,timestamp,client_ip,user,method,url,host,status_code,session_id,request_id,role,external_ref_utc,message
+ev_clean_proxy_001,2026-06-15 10:00:10,10.0.1.15,alice,GET,/api/login,proxy-nyc,200,sess-c1,req-clean-1,request,,GET /api/login 200
+ev_clean_proxy_002,2026-06-15 10:03:30,10.0.1.22,bob,POST,/api/export,proxy-nyc,200,sess-c2,req-clean-2,request,,POST /api/export 200
+ev_clean_proxy_bg_01,2026-06-15 10:05:55,10.0.9.9,monitor,GET,/healthz,proxy-nyc,200,,,,,GET /healthz 200
+ev_clean_proxy_bg_02,2026-06-15 10:06:31,10.0.9.9,monitor,GET,/healthz,proxy-nyc,200,,,,,GET /healthz 200
+ev_clean_proxy_bg_03,2026-06-15 10:07:15,10.0.9.9,monitor,GET,/healthz,proxy-nyc,200,,,,,GET /healthz 200
+ev_clean_proxy_bg_04,2026-06-15 10:08:04,10.0.9.9,monitor,GET,/healthz,proxy-nyc,200,,,,,GET /healthz 200

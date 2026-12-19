@@ -1,0 +1,4 @@
+event_id,seq_id,timestamp,user,ip,session_id,host,request_id,role,dst_ip,dst_port,action,message
+case_01_unauth_access_s01_vpn_00001,1,2026-07-01T08:00:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,req-01-login,request,198.51.100.10,443,ALLOW,VPN tunnel auth #1
+case_01_unauth_access_s01_vpn_00002,2,2026-07-01T08:00:30Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #2
+case_01_unauth_access_s01_vpn_00003,3,2026-07-01T08:01:00Z,jdoe,203.0.113.44,sess_case_01_unauth_access_1,vpn-gw1,,,198.51.100.10,443,ALLOW,VPN tunnel auth #3

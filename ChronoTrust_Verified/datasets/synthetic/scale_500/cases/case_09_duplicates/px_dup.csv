@@ -1,0 +1,14 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_09_duplicates_s09_px_00001,2026-07-09 15:00:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 1
+case_09_duplicates_s09_px_00003,2026-07-09 15:00:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 2
+case_09_duplicates_s09_px_00005,2026-07-09 15:01:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 3
+case_09_duplicates_s09_px_00007,2026-07-09 15:01:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 4
+case_09_duplicates_s09_px_00009,2026-07-09 15:02:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 5
+case_09_duplicates_s09_px_00011,2026-07-09 15:02:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 6
+case_09_duplicates_s09_px_00013,2026-07-09 15:03:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 7
+case_09_duplicates_s09_px_00015,2026-07-09 15:03:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 8
+case_09_duplicates_s09_px_00017,2026-07-09 15:04:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 9
+case_09_duplicates_s09_px_00019,2026-07-09 15:04:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 10
+case_09_duplicates_s09_px_00021,2026-07-09 15:05:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 11
+case_09_duplicates_s09_px_00023,2026-07-09 15:05:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 12
+case_09_duplicates_s09_px_00025,2026-07-09 15:06:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 13

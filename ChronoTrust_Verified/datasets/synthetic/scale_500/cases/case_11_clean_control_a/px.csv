@@ -1,0 +1,19 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_11_clean_control_a_s11_px_00001,2026-07-11T07:00:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_1,px-c,,,GET,/api,200,Routine GET #1
+case_11_clean_control_a_s11_px_00002,2026-07-11T07:00:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_1,px-c,,,GET,/api,200,Routine GET #2
+case_11_clean_control_a_s11_px_00003,2026-07-11T07:01:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_1,px-c,,,GET,/api,200,Routine GET #3
+case_11_clean_control_a_s11_px_00004,2026-07-11T07:01:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_1,px-c,,,GET,/api,200,Routine GET #4
+case_11_clean_control_a_s11_px_00005,2026-07-11T07:02:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_1,px-c,,,GET,/api,200,Routine GET #5
+case_11_clean_control_a_s11_px_00006,2026-07-11T07:02:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_2,px-c,,,GET,/api,200,Routine GET #6
+case_11_clean_control_a_s11_px_00007,2026-07-11T07:03:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_2,px-c,,,GET,/api,200,Routine GET #7
+case_11_clean_control_a_s11_px_00008,2026-07-11T07:03:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_2,px-c,,,GET,/api,200,Routine GET #8
+case_11_clean_control_a_s11_px_00009,2026-07-11T07:04:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_2,px-c,,,GET,/api,200,Routine GET #9
+case_11_clean_control_a_s11_px_00010,2026-07-11T07:04:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_2,px-c,,,GET,/api,200,Routine GET #10
+case_11_clean_control_a_s11_px_00011,2026-07-11T07:05:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_3,px-c,,,GET,/api,200,Routine GET #11
+case_11_clean_control_a_s11_px_00012,2026-07-11T07:05:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_3,px-c,,,GET,/api,200,Routine GET #12
+case_11_clean_control_a_s11_px_00013,2026-07-11T07:06:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_3,px-c,,,GET,/api,200,Routine GET #13
+case_11_clean_control_a_s11_px_00014,2026-07-11T07:06:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_3,px-c,,,GET,/api,200,Routine GET #14
+case_11_clean_control_a_s11_px_00015,2026-07-11T07:07:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_3,px-c,,,GET,/api,200,Routine GET #15
+case_11_clean_control_a_s11_px_00016,2026-07-11T07:07:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_4,px-c,,,GET,/api,200,Routine GET #16
+case_11_clean_control_a_s11_px_00017,2026-07-11T07:08:00Z,clean,10.20.1.10,sess_case_11_clean_control_a_4,px-c,,,GET,/api,200,Routine GET #17
+case_11_clean_control_a_s11_px_00018,2026-07-11T07:08:30Z,clean,10.20.1.10,sess_case_11_clean_control_a_4,px-c,,,GET,/api,200,Routine GET #18

@@ -1,0 +1,5 @@
+seq,time,msg
+1,2030-08-08T10:00:01Z,Reader connected
+2,2030-08-08T10:00:07Z,Batch opened
+3,2030-08-08T10:00:04Z,Batch sealed
+4,2030-08-08T10:00:09Z,Reader closed

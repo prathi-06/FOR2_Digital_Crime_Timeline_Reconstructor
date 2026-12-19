@@ -1,0 +1,431 @@
+{
+  "events": [
+    {
+      "event_id": "ev_clean_proxy_001",
+      "true_utc": "2026-06-15T14:00:10+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "ev_clean_app_001",
+      "true_utc": "2026-06-15T14:00:12+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "ev_clean_win_001",
+      "true_utc": "2026-06-15T14:01:10+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "ev_clean_win_002",
+      "true_utc": "2026-06-15T14:01:45+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "ev_clean_mail_001",
+      "true_utc": "2026-06-15T14:02:15+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "ev_clean_proxy_002",
+      "true_utc": "2026-06-15T14:03:30+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "ev_clean_app_002",
+      "true_utc": "2026-06-15T14:03:34+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "ev_clean_mail_002",
+      "true_utc": "2026-06-15T14:04:00+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "ev_clean_proxy_bg_01",
+      "true_utc": "2026-06-15T14:05:55+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "ev_clean_app_bg_01",
+      "true_utc": "2026-06-15T14:05:57+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "ev_clean_proxy_bg_02",
+      "true_utc": "2026-06-15T14:06:31+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "ev_clean_app_bg_02",
+      "true_utc": "2026-06-15T14:06:33+00:00",
+      "true_rank": 12
+    },
+    {
+      "event_id": "ev_clean_proxy_bg_03",
+      "true_utc": "2026-06-15T14:07:15+00:00",
+      "true_rank": 13
+    },
+    {
+      "event_id": "ev_clean_app_bg_03",
+      "true_utc": "2026-06-15T14:07:17+00:00",
+      "true_rank": 14
+    },
+    {
+      "event_id": "ev_clean_proxy_bg_04",
+      "true_utc": "2026-06-15T14:08:04+00:00",
+      "true_rank": 15
+    },
+    {
+      "event_id": "ev_clean_app_bg_04",
+      "true_utc": "2026-06-15T14:08:06+00:00",
+      "true_rank": 16
+    },
+    {
+      "event_id": "ev_off_proxy_001",
+      "true_utc": "2026-06-16T09:00:10+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "ev_off_win_001",
+      "true_utc": "2026-06-16T09:00:14+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "ev_off_app_001",
+      "true_utc": "2026-06-16T09:00:15+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "ev_off_win_002",
+      "true_utc": "2026-06-16T09:00:40+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "ev_off_proxy_002",
+      "true_utc": "2026-06-16T09:01:05+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "ev_off_win_003",
+      "true_utc": "2026-06-16T09:01:08+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "ev_off_win_004",
+      "true_utc": "2026-06-16T09:01:40+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "ev_off_app_002",
+      "true_utc": "2026-06-16T09:02:05+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "ev_off_win_005",
+      "true_utc": "2026-06-16T09:02:08+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "ev_off_win_006",
+      "true_utc": "2026-06-16T09:02:40+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "ev_off_win_007",
+      "true_utc": "2026-06-16T09:03:10+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "ev_off_win_008",
+      "true_utc": "2026-06-16T09:03:40+00:00",
+      "true_rank": 12
+    },
+    {
+      "event_id": "ev_off_win_009",
+      "true_utc": "2026-06-16T09:04:05+00:00",
+      "true_rank": 13
+    },
+    {
+      "event_id": "ev_off_mail_001",
+      "true_utc": "2026-06-16T09:04:10+00:00",
+      "true_rank": 14
+    },
+    {
+      "event_id": "ev_off_win_010",
+      "true_utc": "2026-06-16T09:04:20+00:00",
+      "true_rank": 15
+    },
+    {
+      "event_id": "ev_off_app_003",
+      "true_utc": "2026-06-16T09:05:10+00:00",
+      "true_rank": 16
+    },
+    {
+      "event_id": "ev_off_win_011",
+      "true_utc": "2026-06-16T09:05:15+00:00",
+      "true_rank": 17
+    },
+    {
+      "event_id": "ev_off_win_012",
+      "true_utc": "2026-06-16T09:06:00+00:00",
+      "true_rank": 18
+    },
+    {
+      "event_id": "ev_off_proxy_003",
+      "true_utc": "2026-06-16T09:07:00+00:00",
+      "true_rank": 19
+    },
+    {
+      "event_id": "ev_off_win_013",
+      "true_utc": "2026-06-16T09:07:05+00:00",
+      "true_rank": 20
+    },
+    {
+      "event_id": "ev_off_mail_002",
+      "true_utc": "2026-06-16T09:08:20+00:00",
+      "true_rank": 21
+    },
+    {
+      "event_id": "ev_off_win_014",
+      "true_utc": "2026-06-16T09:08:40+00:00",
+      "true_rank": 22
+    },
+    {
+      "event_id": "ev_off_proxy_bg1",
+      "true_utc": "2026-06-16T09:11:40+00:00",
+      "true_rank": 23
+    },
+    {
+      "event_id": "ev_con_proxy_001",
+      "true_utc": "2026-06-17T11:01:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "ev_con_mail_001",
+      "true_utc": "2026-06-17T11:02:00+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "ev_con_app_001",
+      "true_utc": "2026-06-17T11:05:00+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "ev_con_app_002",
+      "true_utc": "2026-06-17T11:06:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "ev_con_app_003",
+      "true_utc": "2026-06-17T11:08:20+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "ev_con_app_004",
+      "true_utc": "2026-06-17T11:08:30+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "ev_con_mail_002",
+      "true_utc": "2026-06-17T11:08:40+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "ev_con_proxy_002",
+      "true_utc": "2026-06-17T11:08:50+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "ev_con_win_001",
+      "true_utc": "2026-06-17T11:11:40+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "ev_con_win_002",
+      "true_utc": "2026-06-17T11:12:10+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "ev_con_win_003",
+      "true_utc": "2026-06-17T11:12:40+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "ev_con_win_004",
+      "true_utc": "2026-06-17T11:13:10+00:00",
+      "true_rank": 12
+    },
+    {
+      "event_id": "ev_con_win_005",
+      "true_utc": "2026-06-17T11:13:40+00:00",
+      "true_rank": 13
+    },
+    {
+      "event_id": "ev_con_win_006",
+      "true_utc": "2026-06-17T11:14:10+00:00",
+      "true_rank": 14
+    },
+    {
+      "event_id": "ev_con_win_007",
+      "true_utc": "2026-06-17T11:14:40+00:00",
+      "true_rank": 15
+    },
+    {
+      "event_id": "ev_con_win_008",
+      "true_utc": "2026-06-17T11:15:10+00:00",
+      "true_rank": 16
+    },
+    {
+      "event_id": "ev_con_win_009",
+      "true_utc": "2026-06-17T11:15:40+00:00",
+      "true_rank": 17
+    },
+    {
+      "event_id": "ev_con_tz_001",
+      "true_utc": "2026-06-17T11:16:40+00:00",
+      "true_rank": 18
+    },
+    {
+      "event_id": "ev_con_insuff_001",
+      "true_utc": "2026-06-17T11:18:20+00:00",
+      "true_rank": 19
+    },
+    {
+      "event_id": "ev_con_insuff_002",
+      "true_utc": "2026-06-17T11:19:20+00:00",
+      "true_rank": 20
+    },
+    {
+      "event_id": "ev_ut_ref_001",
+      "true_utc": "2026-06-18T08:01:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "ev_ut_proxy_001",
+      "true_utc": "2026-06-18T08:01:05+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "ev_ut_ref_002",
+      "true_utc": "2026-06-18T08:02:00+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "ev_ut_proxy_002",
+      "true_utc": "2026-06-18T08:02:05+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "ev_ut_ref_003",
+      "true_utc": "2026-06-18T08:03:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "ev_ut_proxy_003",
+      "true_utc": "2026-06-18T08:03:05+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "ev_ut_ref_004",
+      "true_utc": "2026-06-18T08:04:00+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "ev_ut_proxy_004",
+      "true_utc": "2026-06-18T08:04:05+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "ev_ut_mail_001",
+      "true_utc": "2026-06-18T08:05:00+00:00",
+      "true_rank": 9
+    }
+  ],
+  "planted_flags": [
+    {
+      "flag_type": "time_change_event",
+      "event_ids": [
+        "ev_off_win_009"
+      ]
+    },
+    {
+      "flag_type": "impossible_order",
+      "event_ids": [
+        "ev_con_proxy_001",
+        "ev_con_mail_001"
+      ]
+    },
+    {
+      "flag_type": "sequence_inversion",
+      "event_ids": [
+        "ev_con_app_001",
+        "ev_con_app_002"
+      ]
+    },
+    {
+      "flag_type": "order_cycle",
+      "event_ids": [
+        "ev_con_app_003",
+        "ev_con_app_004",
+        "ev_con_mail_002",
+        "ev_con_proxy_002"
+      ]
+    },
+    {
+      "flag_type": "timezone_mismatch",
+      "event_ids": [
+        "ev_con_tz_001"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "source_id": "src_off_win",
+      "start_seq": 1,
+      "end_seq": 8,
+      "true_offset_s": -10812.0
+    },
+    {
+      "source_id": "src_off_win",
+      "start_seq": 9,
+      "end_seq": 14,
+      "true_offset_s": 30.0
+    },
+    {
+      "source_id": "src_con_win",
+      "start_seq": 1,
+      "end_seq": 4,
+      "true_offset_s": 0.0
+    },
+    {
+      "source_id": "src_con_win",
+      "start_seq": 5,
+      "end_seq": 9,
+      "true_offset_s": -3600.0
+    },
+    {
+      "source_id": "src_ut_proxy",
+      "start_seq": null,
+      "end_seq": null,
+      "true_offset_s": -600.0
+    }
+  ],
+  "clean_case_event_ids": [
+    "ev_clean_proxy_001",
+    "ev_clean_app_001",
+    "ev_clean_win_001",
+    "ev_clean_win_002",
+    "ev_clean_mail_001",
+    "ev_clean_proxy_002",
+    "ev_clean_app_002",
+    "ev_clean_mail_002",
+    "ev_clean_proxy_bg_01",
+    "ev_clean_app_bg_01",
+    "ev_clean_proxy_bg_02",
+    "ev_clean_app_bg_02",
+    "ev_clean_proxy_bg_03",
+    "ev_clean_app_bg_03",
+    "ev_clean_proxy_bg_04",
+    "ev_clean_app_bg_04"
+  ]
+}

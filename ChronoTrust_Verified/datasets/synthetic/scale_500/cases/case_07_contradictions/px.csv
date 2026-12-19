@@ -1,0 +1,24 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_07_contradictions_px_001,2026-07-07 11:01:00,mallory,,,px-07,req-7-imp,request,GET,/api,200,GET /transfer 200
+case_07_contradictions_px_002,2026-07-07 11:08:50,mallory,,,px-07,req-7-cyc2,request,GET,/api,200,Cycle D
+case_07_contradictions_s07_px_00001,2026-07-07 11:15:00,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #1
+case_07_contradictions_s07_px_00002,2026-07-07 11:15:20,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #2
+case_07_contradictions_s07_px_00003,2026-07-07 11:15:40,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #3
+case_07_contradictions_s07_px_00004,2026-07-07 11:16:00,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #4
+case_07_contradictions_s07_px_00005,2026-07-07 11:16:20,bg,10.20.1.10,sess_case_07_contradictions_1,px-07,,,GET,/api,200,Routine proxy check #5
+case_07_contradictions_s07_px_00006,2026-07-07 11:16:40,bg,10.20.1.10,sess_case_07_contradictions_2,px-07,,,GET,/api,200,Routine proxy check #6
+case_07_contradictions_s07_px_00007,2026-07-07 11:17:00,bg,10.20.1.10,sess_case_07_contradictions_2,px-07,,,GET,/api,200,Routine proxy check #7
+case_07_contradictions_s07_px_00008,2026-07-07 11:17:20,bg,10.20.1.10,sess_case_07_contradictions_2,px-07,,,GET,/api,200,Routine proxy check #8
+case_07_contradictions_s07_px_00009,2026-07-07 11:17:40,bg,10.20.1.10,sess_case_07_contradictions_2,px-07,,,GET,/api,200,Routine proxy check #9
+case_07_contradictions_s07_px_00010,2026-07-07 11:18:00,bg,10.20.1.10,sess_case_07_contradictions_2,px-07,,,GET,/api,200,Routine proxy check #10
+case_07_contradictions_s07_px_00011,2026-07-07 11:18:20,bg,10.20.1.10,sess_case_07_contradictions_3,px-07,,,GET,/api,200,Routine proxy check #11
+case_07_contradictions_s07_px_00012,2026-07-07 11:18:40,bg,10.20.1.10,sess_case_07_contradictions_3,px-07,,,GET,/api,200,Routine proxy check #12
+case_07_contradictions_s07_px_00013,2026-07-07 11:19:00,bg,10.20.1.10,sess_case_07_contradictions_3,px-07,,,GET,/api,200,Routine proxy check #13
+case_07_contradictions_s07_px_00014,2026-07-07 11:19:20,bg,10.20.1.10,sess_case_07_contradictions_3,px-07,,,GET,/api,200,Routine proxy check #14
+case_07_contradictions_s07_px_00015,2026-07-07 11:19:40,bg,10.20.1.10,sess_case_07_contradictions_3,px-07,,,GET,/api,200,Routine proxy check #15
+case_07_contradictions_s07_px_00016,2026-07-07 11:20:00,bg,10.20.1.10,sess_case_07_contradictions_4,px-07,,,GET,/api,200,Routine proxy check #16
+case_07_contradictions_s07_px_00017,2026-07-07 11:20:20,bg,10.20.1.10,sess_case_07_contradictions_4,px-07,,,GET,/api,200,Routine proxy check #17
+case_07_contradictions_s07_px_00018,2026-07-07 11:20:40,bg,10.20.1.10,sess_case_07_contradictions_4,px-07,,,GET,/api,200,Routine proxy check #18
+case_07_contradictions_s07_px_00019,2026-07-07 11:21:00,bg,10.20.1.10,sess_case_07_contradictions_4,px-07,,,GET,/api,200,Routine proxy check #19
+case_07_contradictions_s07_px_00020,2026-07-07 11:21:20,bg,10.20.1.10,sess_case_07_contradictions_4,px-07,,,GET,/api,200,Routine proxy check #20
+case_07_contradictions_s07_px_00021,2026-07-07 11:21:40,bg,10.20.1.10,sess_case_07_contradictions_5,px-07,,,GET,/api,200,Routine proxy check #21

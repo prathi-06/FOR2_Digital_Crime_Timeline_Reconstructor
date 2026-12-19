@@ -1,0 +1,447 @@
+version: 1
+anchor_policy:
+  min_anchors_per_segment: 2
+  max_anchor_iqr_s: 15.0
+  outlier_threshold_s: 30.0
+  approved_fields:
+    server_ack_utc:
+      delay_min_s: 0.0
+      delay_max_s: 3.0
+    external_ref_utc:
+      delay_min_s: 0.0
+      delay_max_s: 3.0
+    header_received_utc:
+      delay_min_s: 0.0
+      delay_max_s: 5.0
+  approved_correspondences:
+  - source_event_id: ev_off_win_003
+    ref_event_id: ev_off_proxy_002
+    delay_min_s: -5.0
+    delay_max_s: 0.0
+    reason: Validated host-to-reference correlation in synthetic scenario
+  - source_event_id: ev_off_win_005
+    ref_event_id: ev_off_app_002
+    delay_min_s: -5.0
+    delay_max_s: 0.0
+    reason: Validated host-to-reference correlation in synthetic scenario
+  allow_request_id_match: false
+cases:
+  case_clean:
+    description: Clean control case with all 4 source types, mixed timezones, and
+      minute-level granularity
+    sources:
+    - source_id: src_clean_proxy
+      source_type: web_proxy
+      file_name: case_clean/proxy.csv
+      format: csv
+      tz: America/New_York
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: clean-proxy
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: client_ip
+        session: session_id
+        host: host
+        request_id: request_id
+    - source_id: src_clean_app
+      source_type: app_db
+      file_name: case_clean/app.json
+      format: json
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: seq_id
+      sequence_trusted: true
+      clock_domain: clean-app
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_clean_win
+      source_type: windows_event
+      file_name: case_clean/windows.csv
+      format: csv
+      tz: Asia/Kolkata
+      timestamp_field: TimeCreated
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M'
+      granularity_s: 60.0
+      rounding: floor
+      sequence_field: RecordNumber
+      sequence_trusted: true
+      clock_domain: clean-win
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: Message
+      event_code_field: EventID
+      time_change_event_codes:
+      - '4616'
+      entity_fields:
+        user: AccountName
+        ip: IpAddress
+        session: SessionId
+        host: Computer
+        request_id: RequestId
+    - source_id: src_clean_mail
+      source_type: email_msg
+      file_name: case_clean/email.json
+      format: json
+      tz: Europe/London
+      timestamp_field: sent_at
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%S%z'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: clean-mail
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+  case_offset_shift:
+    description: ~3h clock offset with explicit EventID 4616 time-change, noisy anchors,
+      and outlier
+    sources:
+    - source_id: src_off_proxy
+      source_type: web_proxy
+      file_name: case_offset_shift/proxy.csv
+      format: csv
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: off-proxy
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: client_ip
+        session: session_id
+        host: host
+        request_id: request_id
+    - source_id: src_off_app
+      source_type: app_db
+      file_name: case_offset_shift/app.json
+      format: json
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: seq_id
+      sequence_trusted: true
+      clock_domain: off-app
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_off_mail
+      source_type: email_msg
+      file_name: case_offset_shift/email.json
+      format: json
+      tz: Europe/Berlin
+      timestamp_field: sent_at
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: off-mail
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_off_win
+      source_type: windows_event
+      file_name: case_offset_shift/windows.csv
+      format: csv
+      tz: America/New_York
+      timestamp_field: TimeCreated
+      timestamp_formats:
+      - '%m/%d/%Y %I:%M:%S %p'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: RecordNumber
+      sequence_trusted: true
+      clock_domain: off-win
+      reference_clock: false
+      eligible_anchor_fields:
+      - server_ack_utc
+      - untrusted_hint_utc
+      message_field: Message
+      event_code_field: EventID
+      time_change_event_codes:
+      - '4616'
+      entity_fields:
+        user: AccountName
+        ip: IpAddress
+        session: SessionId
+        host: Computer
+        request_id: RequestId
+  case_contradictions:
+    description: Sequence inversions, impossible req-resp, order cycle, timezone mismatch,
+      uncertain boundary, insufficient anchors
+    sources:
+    - source_id: src_con_proxy
+      source_type: web_proxy
+      file_name: case_contradictions/proxy.csv
+      format: csv
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: con-proxy
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: client_ip
+        session: session_id
+        host: host
+        request_id: request_id
+    - source_id: src_con_mail
+      source_type: email_msg
+      file_name: case_contradictions/email.json
+      format: json
+      tz: UTC
+      timestamp_field: sent_at
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: con-mail
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_con_app
+      source_type: app_db
+      file_name: case_contradictions/app.json
+      format: json
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: seq_id
+      sequence_trusted: true
+      clock_domain: con-app
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_con_win
+      source_type: windows_event
+      file_name: case_contradictions/windows.csv
+      format: csv
+      tz: America/Chicago
+      timestamp_field: TimeCreated
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: RecordNumber
+      sequence_trusted: true
+      clock_domain: con-win
+      reference_clock: false
+      eligible_anchor_fields:
+      - server_ack_utc
+      message_field: Message
+      event_code_field: EventID
+      time_change_event_codes:
+      - '4616'
+      entity_fields:
+        user: AccountName
+        ip: IpAddress
+        session: SessionId
+        host: Computer
+        request_id: RequestId
+    - source_id: src_con_tz
+      source_type: email_msg
+      file_name: case_contradictions/email_tz.json
+      format: json
+      tz: America/New_York
+      timestamp_field: sent_at
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%S%z'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: con-tz
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_con_insuff
+      source_type: web_proxy
+      file_name: case_contradictions/proxy_insuff.csv
+      format: csv
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%m/%d/%Y %H:%M:%S'
+      - '%d/%m/%Y %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: con-insuff
+      reference_clock: false
+      eligible_anchor_fields:
+      - external_ref_utc
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: client_ip
+        session: session_id
+        host: host
+        request_id: request_id
+  case_untrusted_seq:
+    description: Untrusted sequence source with single global offset and source with
+      missing timezone
+    sources:
+    - source_id: src_ut_ref
+      source_type: app_db
+      file_name: case_untrusted_seq/app_ref.json
+      format: json
+      tz: UTC
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: seq_id
+      sequence_trusted: true
+      clock_domain: ut-ref
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id
+    - source_id: src_ut_proxy
+      source_type: web_proxy
+      file_name: case_untrusted_seq/proxy.csv
+      format: csv
+      tz: Europe/London
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: ut-proxy
+      reference_clock: false
+      eligible_anchor_fields:
+      - external_ref_utc
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: client_ip
+        session: session_id
+        host: host
+        request_id: request_id
+    - source_id: src_ut_mail
+      source_type: email_msg
+      file_name: case_untrusted_seq/email_notz.json
+      format: json
+      tz: null
+      timestamp_field: sent_at
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: ut-mail
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: message
+      role_field: role
+      entity_fields:
+        user: user
+        ip: ip
+        session: session
+        host: host
+        request_id: request_id

@@ -1,0 +1,10 @@
+event_id,RecordNumber,TimeCreated,Computer,EventID,AccountName,IpAddress,SessionId,RequestId,EventType,server_ack_utc,untrusted_hint_utc,Message
+ev_con_win_001,1,2026-06-17 06:11:40,win-chi,4624,mallory,,,,Audit,2026-06-17T11:11:41+00:00,,Service initialized
+ev_con_win_002,2,2026-06-17 06:12:10,win-chi,4624,mallory,,,,Audit,2026-06-17T11:12:11+00:00,,Driver loaded
+ev_con_win_003,3,2026-06-17 06:12:40,win-chi,4624,mallory,,,,Audit,2026-06-17T11:12:41+00:00,,Policy applied
+ev_con_win_004,4,2026-06-17 06:13:10,win-chi,4624,mallory,,,,Audit,,,Uncertain zone event 1
+ev_con_win_005,5,2026-06-17 07:13:40,win-chi,4624,mallory,,,,Audit,,,Uncertain zone event 2
+ev_con_win_006,6,2026-06-17 07:14:10,win-chi,4624,mallory,,,,Audit,2026-06-17T11:14:11+00:00,,Post-shift anchor 1
+ev_con_win_007,7,2026-06-17 07:14:40,win-chi,4624,mallory,,,,Audit,2026-06-17T11:14:41+00:00,,Post-shift anchor 2
+ev_con_win_008,8,,win-chi,4624,mallory,,,,Audit,,,Missing timestamp event bounded by seq 7 and 9
+ev_con_win_009,9,2026-06-17 07:15:40,win-chi,4624,mallory,,,,Audit,2026-06-17T11:15:41+00:00,,Post-shift anchor 3

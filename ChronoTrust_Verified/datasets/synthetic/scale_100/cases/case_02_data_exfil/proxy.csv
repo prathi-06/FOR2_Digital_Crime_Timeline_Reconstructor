@@ -1,0 +1,4 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_02_data_exfil_s02_px_00001,2026-07-02 13:01:00,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,proxy-02,,,GET,/api,200,POST /upload 200 #1
+case_02_data_exfil_s02_px_00002,2026-07-02 13:01:25,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,proxy-02,,,GET,/api,200,POST /upload 200 #2
+case_02_data_exfil_s02_px_00003,2026-07-02 13:01:50,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,proxy-02,,,GET,/api,200,POST /upload 200 #3

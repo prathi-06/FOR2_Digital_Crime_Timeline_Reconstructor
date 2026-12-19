@@ -1,0 +1,4 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,method,url,status_code,message
+case_09_duplicates_s09_px_00001,2026-07-09 15:00:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 1
+case_09_duplicates_s09_px_00003,2026-07-09 15:00:30,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 2
+case_09_duplicates_s09_px_00005,2026-07-09 15:01:00,dupuser,,,dup-host,,,GET,/api,200,Duplicate/simultaneous ping 3

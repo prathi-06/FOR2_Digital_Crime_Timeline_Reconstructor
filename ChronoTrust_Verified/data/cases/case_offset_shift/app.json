@@ -1,0 +1,50 @@
+[
+  {
+    "event_id": "ev_off_app_001",
+    "seq_id": 1,
+    "timestamp": "2026-06-16T09:00:15Z",
+    "level": "INFO",
+    "service": "core",
+    "host": "app-02",
+    "user": "eve",
+    "ip": "192.168.10.5",
+    "session": "sess-o1",
+    "request_id": "req-off-1",
+    "role": "response",
+    "action_type": "audit",
+    "external_ref_utc": null,
+    "message": "Token issued to eve"
+  },
+  {
+    "event_id": "ev_off_app_002",
+    "seq_id": 2,
+    "timestamp": "2026-06-16T09:02:05Z",
+    "level": "INFO",
+    "service": "core",
+    "host": "app-02",
+    "user": "eve",
+    "ip": "192.168.10.5",
+    "session": "sess-o1",
+    "request_id": "req-off-2",
+    "role": "response",
+    "action_type": "audit",
+    "external_ref_utc": null,
+    "message": "Privilege escalation query"
+  },
+  {
+    "event_id": "ev_off_app_003",
+    "seq_id": 3,
+    "timestamp": "2026-06-16T09:05:10Z",
+    "level": "INFO",
+    "service": "core",
+    "host": "app-02",
+    "user": "eve",
+    "ip": "192.168.10.5",
+    "session": "sess-o1",
+    "request_id": "req-off-3",
+    "role": "response",
+    "action_type": "audit",
+    "external_ref_utc": null,
+    "message": "Audit entry persisted"
+  }
+]

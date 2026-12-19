@@ -1,0 +1,7 @@
+sequence,time,message,request_id,session,server_time
+1,2026-10-12T09:15:00+00:00,Session opened,R-req-1,R-session,2026-10-12T09:15:00+00:00
+2,2026-10-12T09:16:00+00:00,Sign-in request,R-req-2,R-session,
+3,2026-10-12T09:17:18+00:00,Token forwarded,R-req-3,R-session,
+4,2026-10-12T09:18:00+00:00,Index requested,R-req-4,R-session,
+5,2026-10-12T09:19:00+00:00,Download request,R-req-5,R-session,
+6,2026-10-12T09:20:00+00:00,Connection closed,R-req-6,R-session,2026-10-12T09:20:00+00:00

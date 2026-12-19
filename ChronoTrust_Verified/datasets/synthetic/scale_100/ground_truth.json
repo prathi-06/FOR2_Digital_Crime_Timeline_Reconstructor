@@ -1,0 +1,613 @@
+{
+  "events": [
+    {
+      "event_id": "case_01_unauth_access_s01_vpn_00001",
+      "true_utc": "2026-07-01T08:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_lin_00001",
+      "true_utc": "2026-07-01T08:00:05+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00001",
+      "true_utc": "2026-07-01T08:00:10+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_vpn_00002",
+      "true_utc": "2026-07-01T08:00:30+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_lin_00002",
+      "true_utc": "2026-07-01T08:00:35+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00002",
+      "true_utc": "2026-07-01T08:00:35+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_vpn_00003",
+      "true_utc": "2026-07-01T08:01:00+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00003",
+      "true_utc": "2026-07-01T08:01:00+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00004",
+      "true_utc": "2026-07-01T08:01:25+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00005",
+      "true_utc": "2026-07-01T08:01:50+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "case_01_unauth_access_s01_win_00006",
+      "true_utc": "2026-07-01T08:02:15+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00001",
+      "true_utc": "2026-07-02T13:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00002",
+      "true_utc": "2026-07-02T13:00:30+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_dns_00001",
+      "true_utc": "2026-07-02T13:00:40+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_dns_00002",
+      "true_utc": "2026-07-02T13:01:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00003",
+      "true_utc": "2026-07-02T13:01:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_px_00001",
+      "true_utc": "2026-07-02T13:01:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_px_00002",
+      "true_utc": "2026-07-02T13:01:25+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00004",
+      "true_utc": "2026-07-02T13:01:30+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_px_00003",
+      "true_utc": "2026-07-02T13:01:50+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00005",
+      "true_utc": "2026-07-02T13:02:00+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00006",
+      "true_utc": "2026-07-02T13:02:30+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "case_02_data_exfil_s02_file_00007",
+      "true_utc": "2026-07-02T13:03:00+00:00",
+      "true_rank": 12
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00001",
+      "true_utc": "2026-07-03T10:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_mail_00001",
+      "true_utc": "2026-07-03T10:00:15+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00002",
+      "true_utc": "2026-07-03T10:00:20+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00003",
+      "true_utc": "2026-07-03T10:00:40+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00004",
+      "true_utc": "2026-07-03T10:01:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_mail_00002",
+      "true_utc": "2026-07-03T10:01:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00005",
+      "true_utc": "2026-07-03T10:01:20+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00006",
+      "true_utc": "2026-07-03T10:01:40+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_mail_00003",
+      "true_utc": "2026-07-03T10:01:45+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00007",
+      "true_utc": "2026-07-03T10:02:00+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00008",
+      "true_utc": "2026-07-03T10:02:20+00:00",
+      "true_rank": 11
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_mail_00004",
+      "true_utc": "2026-07-03T10:02:30+00:00",
+      "true_rank": 12
+    },
+    {
+      "event_id": "case_03_insider_threat_s03_app_00009",
+      "true_utc": "2026-07-03T10:02:40+00:00",
+      "true_rank": 13
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_px_00001",
+      "true_utc": "2026-07-04T06:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_win_00001",
+      "true_utc": "2026-07-04T06:00:10+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_lin_00001",
+      "true_utc": "2026-07-04T06:00:15+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_fw_00001",
+      "true_utc": "2026-07-04T06:00:20+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_px_00002",
+      "true_utc": "2026-07-04T06:00:25+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_win_00002",
+      "true_utc": "2026-07-04T06:00:35+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_lin_00002",
+      "true_utc": "2026-07-04T06:00:40+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_fw_00002",
+      "true_utc": "2026-07-04T06:00:45+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "case_04_multi_device_shift_s04_fw_00003",
+      "true_utc": "2026-07-04T06:01:10+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00001",
+      "true_utc": "2026-07-05T14:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_app_00001",
+      "true_utc": "2026-07-05T14:00:10+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00002",
+      "true_utc": "2026-07-05T14:00:20+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_app_00002",
+      "true_utc": "2026-07-05T14:00:40+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00003",
+      "true_utc": "2026-07-05T14:00:40+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00004",
+      "true_utc": "2026-07-05T14:01:00+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_app_00003",
+      "true_utc": "2026-07-05T14:01:10+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00005",
+      "true_utc": "2026-07-05T14:01:20+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "case_05_noisy_outliers_s05_fw_00006",
+      "true_utc": "2026-07-05T14:01:40+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00001",
+      "true_utc": "2026-07-06T09:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_mail_00001",
+      "true_utc": "2026-07-06T09:00:15+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00002",
+      "true_utc": "2026-07-06T09:00:20+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00003",
+      "true_utc": "2026-07-06T09:00:40+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00004",
+      "true_utc": "2026-07-06T09:01:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00005",
+      "true_utc": "2026-07-06T09:01:20+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_06_missing_ts_s06_app_00006",
+      "true_utc": "2026-07-06T09:01:40+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_07_contradictions_px_001",
+      "true_utc": "2026-07-07T11:01:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_07_contradictions_mail_001",
+      "true_utc": "2026-07-07T11:02:00+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_07_contradictions_app_001",
+      "true_utc": "2026-07-07T11:05:00+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_07_contradictions_app_002",
+      "true_utc": "2026-07-07T11:06:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_07_contradictions_app_003",
+      "true_utc": "2026-07-07T11:08:20+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_07_contradictions_app_004",
+      "true_utc": "2026-07-07T11:08:30+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_07_contradictions_mail_002",
+      "true_utc": "2026-07-07T11:08:40+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_07_contradictions_px_002",
+      "true_utc": "2026-07-07T11:08:50+00:00",
+      "true_rank": 8
+    },
+    {
+      "event_id": "case_07_contradictions_tz_001",
+      "true_utc": "2026-07-07T11:11:40+00:00",
+      "true_rank": 9
+    },
+    {
+      "event_id": "case_07_contradictions_s07_px_00001",
+      "true_utc": "2026-07-07T11:15:00+00:00",
+      "true_rank": 10
+    },
+    {
+      "event_id": "case_08_dst_tz_ambiguity_s08_px_00001",
+      "true_utc": "2026-03-04T04:45:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_08_dst_tz_ambiguity_s08_win_00001",
+      "true_utc": "2026-11-01T04:45:00+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_08_dst_tz_ambiguity_s08_px_00002",
+      "true_utc": "2026-11-01T04:46:00+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_08_dst_tz_ambiguity_s08_px_00003",
+      "true_utc": "2026-11-01T04:47:00+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_08_dst_tz_ambiguity_s08_win_00002",
+      "true_utc": "2026-11-01T05:30:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_09_duplicates_s09_dns_00002",
+      "true_utc": "2026-07-09T15:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_09_duplicates_s09_px_00001",
+      "true_utc": "2026-07-09T15:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_09_duplicates_s09_dns_00004",
+      "true_utc": "2026-07-09T15:00:30+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_09_duplicates_s09_px_00003",
+      "true_utc": "2026-07-09T15:00:30+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_09_duplicates_s09_dns_00006",
+      "true_utc": "2026-07-09T15:01:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_09_duplicates_s09_px_00005",
+      "true_utc": "2026-07-09T15:01:00+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_10_insufficient_anchors_s10_cnf_00001",
+      "true_utc": "2026-07-10T10:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_10_insufficient_anchors_s10_ins_00001",
+      "true_utc": "2026-07-10T10:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_10_insufficient_anchors_s10_cnf_00002",
+      "true_utc": "2026-07-10T10:00:30+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_10_insufficient_anchors_s10_ins_00002",
+      "true_utc": "2026-07-10T10:00:30+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_px_00001",
+      "true_utc": "2026-07-11T07:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_app_00001",
+      "true_utc": "2026-07-11T07:00:10+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_dns_00001",
+      "true_utc": "2026-07-11T07:00:20+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_px_00002",
+      "true_utc": "2026-07-11T07:00:30+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_app_00002",
+      "true_utc": "2026-07-11T07:00:40+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_dns_00002",
+      "true_utc": "2026-07-11T07:00:50+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_11_clean_control_a_s11_dns_00003",
+      "true_utc": "2026-07-11T07:01:20+00:00",
+      "true_rank": 7
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_px_00001",
+      "true_utc": "2026-07-12T07:00:00+00:00",
+      "true_rank": 1
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_app_00001",
+      "true_utc": "2026-07-12T07:00:10+00:00",
+      "true_rank": 2
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_dns_00001",
+      "true_utc": "2026-07-12T07:00:20+00:00",
+      "true_rank": 3
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_px_00002",
+      "true_utc": "2026-07-12T07:00:30+00:00",
+      "true_rank": 4
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_app_00002",
+      "true_utc": "2026-07-12T07:00:40+00:00",
+      "true_rank": 5
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_dns_00002",
+      "true_utc": "2026-07-12T07:00:50+00:00",
+      "true_rank": 6
+    },
+    {
+      "event_id": "case_12_clean_control_b_s12_dns_00003",
+      "true_utc": "2026-07-12T07:01:20+00:00",
+      "true_rank": 7
+    }
+  ],
+  "planted_flags": [
+    {
+      "flag_type": "time_change_event",
+      "event_ids": [
+        "case_01_unauth_access_s01_win_00004"
+      ]
+    },
+    {
+      "flag_type": "impossible_order",
+      "event_ids": [
+        "case_07_contradictions_px_001",
+        "case_07_contradictions_mail_001"
+      ]
+    },
+    {
+      "flag_type": "sequence_inversion",
+      "event_ids": [
+        "case_07_contradictions_app_001",
+        "case_07_contradictions_app_002"
+      ]
+    },
+    {
+      "flag_type": "order_cycle",
+      "event_ids": [
+        "case_07_contradictions_app_003",
+        "case_07_contradictions_app_004",
+        "case_07_contradictions_mail_002",
+        "case_07_contradictions_px_002"
+      ]
+    },
+    {
+      "flag_type": "timezone_mismatch",
+      "event_ids": [
+        "case_07_contradictions_tz_001"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "source_id": "s01_win",
+      "start_seq": 1,
+      "end_seq": 3,
+      "true_offset_s": -7215.0
+    },
+    {
+      "source_id": "s01_win",
+      "start_seq": 4,
+      "end_seq": 6,
+      "true_offset_s": 45.0
+    },
+    {
+      "source_id": "s02_file",
+      "start_seq": 1,
+      "end_seq": 3,
+      "true_offset_s": 0.0
+    },
+    {
+      "source_id": "s02_file",
+      "start_seq": 4,
+      "end_seq": 7,
+      "true_offset_s": 10800.0
+    },
+    {
+      "source_id": "s03_app",
+      "start_seq": 1,
+      "end_seq": 3,
+      "true_offset_s": 0.0
+    },
+    {
+      "source_id": "s03_app",
+      "start_seq": 4,
+      "end_seq": 6,
+      "true_offset_s": -1800.0
+    },
+    {
+      "source_id": "s03_app",
+      "start_seq": 7,
+      "end_seq": 9,
+      "true_offset_s": 3600.0
+    },
+    {
+      "source_id": "s05_fw",
+      "start_seq": 1,
+      "end_seq": 6,
+      "true_offset_s": -2450.0
+    },
+    {
+      "source_id": "s12_app",
+      "start_seq": 1,
+      "end_seq": 2,
+      "true_offset_s": -900.0
+    }
+  ],
+  "clean_case_event_ids": [
+    "case_11_clean_control_a_s11_px_00001",
+    "case_11_clean_control_a_s11_px_00002",
+    "case_11_clean_control_a_s11_app_00001",
+    "case_11_clean_control_a_s11_app_00002",
+    "case_11_clean_control_a_s11_dns_00001",
+    "case_11_clean_control_a_s11_dns_00002",
+    "case_11_clean_control_a_s11_dns_00003",
+    "case_12_clean_control_b_s12_px_00001",
+    "case_12_clean_control_b_s12_px_00002",
+    "case_12_clean_control_b_s12_app_00001",
+    "case_12_clean_control_b_s12_app_00002",
+    "case_12_clean_control_b_s12_dns_00001",
+    "case_12_clean_control_b_s12_dns_00002",
+    "case_12_clean_control_b_s12_dns_00003"
+  ]
+}

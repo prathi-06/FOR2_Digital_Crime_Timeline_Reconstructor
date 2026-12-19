@@ -1,0 +1,16 @@
+[
+  {
+    "event_id": "case_07_contradictions_tz_001",
+    "sent_at": "2026-07-07T16:41:40+05:30",
+    "user": "mallory",
+    "ip": null,
+    "session_id": null,
+    "host": "tz-07",
+    "request_id": null,
+    "role": null,
+    "sender": "soc@corp.local",
+    "recipient": "admin@corp.local",
+    "subject": "Alert",
+    "message": "Mismatched TZ offset"
+  }
+]

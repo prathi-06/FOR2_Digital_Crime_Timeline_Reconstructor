@@ -1,0 +1,3 @@
+event_id,RecordNumber,TimeCreated,Computer,EventID,AccountName,IpAddress,SessionId,RequestId,EventType,server_ack_utc,untrusted_hint_utc,Message
+ev_clean_win_001,101,2026-06-15 19:31,win-blr,4624,alice,10.0.1.15,sess-c1,req-clean-1,Success,,,Account alice logged on interactively
+ev_clean_win_002,102,2026-06-15 19:31,win-blr,4672,alice,10.0.1.15,sess-c1,req-clean-1,Success,,,Sensitive privilege assigned to alice

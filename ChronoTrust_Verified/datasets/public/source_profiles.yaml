@@ -1,0 +1,139 @@
+version: 1
+anchor_policy:
+  min_anchors_per_segment: 2
+  max_anchor_iqr_s: 15.0
+  outlier_threshold_s: 30.0
+  approved_fields: {}
+  approved_correspondences: []
+  allow_request_id_match: false
+cases:
+  public_real_loghub_apache:
+    description: Real captured Apache HTTP logs (Loghub); raw logs omit timezone so
+      UTC is not guessed
+    sources:
+    - source_id: pub_loghub_apache
+      source_type: apache_error_log
+      file_name: loghub_apache.jsonl
+      format: jsonl
+      tz: null
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%a %b %d %H:%M:%S %Y'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: loghub-apache
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: message
+  public_real_loghub_windows:
+    description: Real captured Windows CBS logs (Loghub); raw logs omit timezone so
+      UTC is not guessed
+    sources:
+    - source_id: pub_loghub_windows
+      source_type: windows_cbs_log
+      file_name: loghub_windows.jsonl
+      format: jsonl
+      tz: null
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: loghub-windows
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: message
+  public_real_loghub_openssh:
+    description: Real captured OpenSSH syslog (Loghub); raw logs omit both year and
+      timezone
+    sources:
+    - source_id: pub_loghub_openssh
+      source_type: linux_sshd_syslog
+      file_name: loghub_openssh.jsonl
+      format: jsonl
+      tz: null
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%b %d %H:%M:%S'
+      granularity_s: 1.0
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: loghub-openssh
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: message
+      entity_fields:
+        host: host
+  public_real_loghub_bgl:
+    description: Real captured BGL supercomputer logs (Loghub); microsecond timestamps
+      without timezone
+    sources:
+    - source_id: pub_loghub_bgl
+      source_type: bgl_ras_log
+      file_name: loghub_bgl.jsonl
+      format: jsonl
+      tz: null
+      timestamp_field: timestamp
+      timestamp_formats:
+      - '%Y-%m-%d-%H.%M.%S.%f'
+      granularity_s: 1.0e-06
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: loghub-bgl
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: message
+      entity_fields:
+        host: node
+  public_lab_otrf_vault:
+    description: Lab-generated OTRF Security-Datasets Windows Vault credential telemetry
+      (explicit Z timestamps)
+    sources:
+    - source_id: pub_otrf_vault
+      source_type: otrf_windows_security
+      file_name: otrf_vault_creds.jsonl
+      format: jsonl
+      tz: UTC
+      timestamp_field: TimeCreated
+      timestamp_formats:
+      - '%Y-%m-%dT%H:%M:%S.%fZ'
+      - '%Y-%m-%dT%H:%M:%SZ'
+      granularity_s: 0.001
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: otrf-workstation5
+      reference_clock: true
+      eligible_anchor_fields: []
+      message_field: Message
+      entity_fields:
+        host: Hostname
+  public_lab_otrf_lsass:
+    description: Lab-generated OTRF Security-Datasets LSASS syscall telemetry (naive
+      TimeCreated without TZ)
+    sources:
+    - source_id: pub_otrf_lsass
+      source_type: otrf_windows_security
+      file_name: otrf_lsass_dumpert.jsonl
+      format: jsonl
+      tz: null
+      timestamp_field: TimeCreated
+      timestamp_formats:
+      - '%Y-%m-%d %H:%M:%S.%f'
+      - '%Y-%m-%d %H:%M:%S'
+      granularity_s: 0.001
+      rounding: floor
+      sequence_field: null
+      sequence_trusted: false
+      clock_domain: otrf-lsass
+      reference_clock: false
+      eligible_anchor_fields: []
+      message_field: Message
+      entity_fields:
+        host: Hostname

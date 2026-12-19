@@ -1,0 +1,11 @@
+event_id,TimeCreated,user,ip,session_id,host,request_id,role,EventType,Message
+case_08_dst_tz_ambiguity_s08_win_00001,2026-11-01 00:45:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,win-dst,,,Audit,DST transition check #1
+case_08_dst_tz_ambiguity_s08_win_00002,2026-11-01 01:30:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,win-dst,,,Audit,DST transition check #2
+case_08_dst_tz_ambiguity_s08_win_00003,2026-11-01 01:15:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,win-dst,,,Audit,DST transition check #3
+case_08_dst_tz_ambiguity_s08_win_00004,2026-11-01 01:30:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,win-dst,,,Audit,DST transition check #4
+case_08_dst_tz_ambiguity_s08_win_00005,2026-11-01 01:45:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_1,win-dst,,,Audit,DST transition check #5
+case_08_dst_tz_ambiguity_s08_win_00006,2026-11-01 01:00:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,win-dst,,,Audit,DST transition check #6
+case_08_dst_tz_ambiguity_s08_win_00007,2026-11-01 01:15:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,win-dst,,,Audit,DST transition check #7
+case_08_dst_tz_ambiguity_s08_win_00008,2026-11-01 01:30:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,win-dst,,,Audit,DST transition check #8
+case_08_dst_tz_ambiguity_s08_win_00009,2026-11-01 01:45:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,win-dst,,,Audit,DST transition check #9
+case_08_dst_tz_ambiguity_s08_win_00010,2026-11-01 02:00:00,duser,10.20.1.10,sess_case_08_dst_tz_ambiguity_2,win-dst,,,Audit,DST transition check #10

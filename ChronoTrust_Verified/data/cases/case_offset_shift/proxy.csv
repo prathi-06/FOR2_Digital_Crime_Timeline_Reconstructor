@@ -1,0 +1,5 @@
+event_id,timestamp,client_ip,user,method,url,host,status_code,session_id,request_id,role,external_ref_utc,message
+ev_off_proxy_001,2026-06-16T09:00:10Z,192.168.10.5,eve,GET,/portal,proxy-01,200,sess-o1,req-off-1,request,,GET /portal 200
+ev_off_proxy_002,2026-06-16T09:01:05Z,192.168.10.5,eve,GET,/admin/shell,proxy-01,200,sess-o1,req-off-2,request,,POST /admin/shell 200
+ev_off_proxy_003,2026-06-16T09:07:00Z,192.168.10.5,eve,GET,/logout,proxy-01,200,sess-o1,req-off-4,request,,GET /logout 200
+ev_off_proxy_bg1,2026-06-16T09:11:40Z,192.168.10.88,guest,GET,/favicon.ico,proxy-01,200,,,,,GET /favicon.ico 200

@@ -1,0 +1,5 @@
+event_id,timestamp,client_ip,user,method,url,host,status_code,session_id,request_id,role,external_ref_utc,message
+ev_ut_proxy_001,2026-06-18 09:11:05,,carol,GET,/item/1,proxy-ut,200,,,,2026-06-18T08:01:07+00:00,GET /item/1 200
+ev_ut_proxy_002,2026-06-18 09:12:05,,carol,GET,/item/2,proxy-ut,200,,,,2026-06-18T08:02:06+00:00,GET /item/2 200
+ev_ut_proxy_003,2026-06-18 09:13:05,,carol,GET,/item/3,proxy-ut,200,,,,2026-06-18T08:03:07+00:00,GET /item/3 200
+ev_ut_proxy_004,2026-06-18 09:14:05,,carol,GET,/item/4,proxy-ut,200,,,,2026-06-18T08:04:06+00:00,GET /item/4 200

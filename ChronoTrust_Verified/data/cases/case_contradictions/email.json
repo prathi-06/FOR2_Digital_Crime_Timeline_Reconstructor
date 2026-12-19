@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "ev_con_mail_001",
+    "sent_at": "2026-06-17T11:00:30Z",
+    "sender": "pay@corp.local",
+    "recipient": "mallory@corp.local",
+    "user": "mallory",
+    "host": "mail-con",
+    "ip": "172.16.0.9",
+    "session": null,
+    "request_id": "req-imp-1",
+    "role": "response",
+    "direction": "outbound",
+    "header_received_utc": null,
+    "subject": "Receipt",
+    "message": "Transfer receipt delivered"
+  },
+  {
+    "event_id": "ev_con_mail_002",
+    "sent_at": "2026-06-17T11:08:40Z",
+    "sender": "a@corp.local",
+    "recipient": "b@corp.local",
+    "user": "mallory",
+    "host": "mail-con",
+    "ip": null,
+    "session": null,
+    "request_id": "req-cyc-1",
+    "role": "response",
+    "direction": "internal",
+    "header_received_utc": null,
+    "subject": "Cyc",
+    "message": "Cycle step C"
+  }
+]

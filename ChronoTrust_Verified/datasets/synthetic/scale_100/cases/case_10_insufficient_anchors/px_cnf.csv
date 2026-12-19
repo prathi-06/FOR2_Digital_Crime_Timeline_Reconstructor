@@ -1,0 +1,3 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,external_ref_utc,method,url,status_code,message
+case_10_insufficient_anchors_s10_cnf_00001,2026-07-10 10:00:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:00:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #1
+case_10_insufficient_anchors_s10_cnf_00002,2026-07-10 09:00:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:00:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #2

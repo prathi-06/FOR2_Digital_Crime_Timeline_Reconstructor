@@ -1,0 +1,8 @@
+event_id,seq_id,timestamp,user,ip,session_id,host,request_id,role,server_ack_utc,path,operation,bytes,message
+case_02_data_exfil_s02_file_00001,1,2026-07-02 08:00:00,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,fs-02,,,2026-07-02T13:00:01+00:00,/srv/exports/report.csv,READ,4096,Archive staged #1
+case_02_data_exfil_s02_file_00002,2,2026-07-02 08:00:30,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,fs-02,,,2026-07-02T13:00:31+00:00,/srv/exports/report.csv,READ,4096,Archive staged #2
+case_02_data_exfil_s02_file_00003,3,2026-07-02 08:01:00,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,fs-02,,,2026-07-02T13:01:01+00:00,/srv/exports/report.csv,READ,4096,Archive staged #3
+case_02_data_exfil_s02_file_00004,4,2026-07-02 05:01:30,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,fs-02,,,2026-07-02T13:01:31+00:00,/srv/exports/report.csv,READ,4096,Archive staged #4
+case_02_data_exfil_s02_file_00005,5,2026-07-02 05:02:00,exfil_usr,10.20.1.10,sess_case_02_data_exfil_1,fs-02,,,2026-07-02T13:02:01+00:00,/srv/exports/report.csv,READ,4096,Archive staged #5
+case_02_data_exfil_s02_file_00006,6,2026-07-02 05:02:30,exfil_usr,10.20.1.10,sess_case_02_data_exfil_2,fs-02,,,2026-07-02T13:02:31+00:00,/srv/exports/report.csv,READ,4096,Archive staged #6
+case_02_data_exfil_s02_file_00007,7,2026-07-02 05:03:00,exfil_usr,10.20.1.10,sess_case_02_data_exfil_2,fs-02,,,2026-07-02T13:03:01+00:00,/srv/exports/report.csv,READ,4096,Archive staged #7

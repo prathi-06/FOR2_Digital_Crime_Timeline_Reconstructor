@@ -1,0 +1,7 @@
+sequence,time,message,request_id,session,server_time
+1,2026-10-12T09:15:36+00:00,Worker ready,R-req-1,R-session,2026-10-12T09:15:36+00:00
+2,2026-10-12T09:16:36+00:00,Index loaded,R-req-2,R-session,
+3,2026-10-12T09:17:36+00:00,Access granted,R-req-3,R-session,
+4,2026-10-12T09:18:36+00:00,Index returned,R-req-4,R-session,
+5,2026-10-12T09:18:48+00:00,Download response,R-req-5,R-session,
+6,2026-10-12T09:20:36+00:00,Audit flushed,R-req-6,R-session,2026-10-12T09:20:36+00:00

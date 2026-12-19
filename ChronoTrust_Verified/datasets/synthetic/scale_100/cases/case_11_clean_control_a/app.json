@@ -1,0 +1,32 @@
+[
+  {
+    "event_id": "case_11_clean_control_a_s11_app_00001",
+    "seq_id": 1,
+    "timestamp": "2026-07-11 08:00:10",
+    "user": "clean",
+    "ip": "10.20.1.10",
+    "session_id": "sess_case_11_clean_control_a_1",
+    "host": "app-c",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Routine DB query #1"
+  },
+  {
+    "event_id": "case_11_clean_control_a_s11_app_00002",
+    "seq_id": 2,
+    "timestamp": "2026-07-11 08:00:40",
+    "user": "clean",
+    "ip": "10.20.1.10",
+    "session_id": "sess_case_11_clean_control_a_1",
+    "host": "app-c",
+    "request_id": null,
+    "role": null,
+    "level": "INFO",
+    "service": "api",
+    "query": "SELECT 1",
+    "message": "Routine DB query #2"
+  }
+]

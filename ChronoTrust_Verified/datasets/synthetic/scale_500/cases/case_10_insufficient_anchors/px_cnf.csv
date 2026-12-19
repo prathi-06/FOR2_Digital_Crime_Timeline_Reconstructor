@@ -1,0 +1,11 @@
+event_id,timestamp,user,ip,session_id,host,request_id,role,external_ref_utc,method,url,status_code,message
+case_10_insufficient_anchors_s10_cnf_00001,2026-07-10 10:00:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:00:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #1
+case_10_insufficient_anchors_s10_cnf_00002,2026-07-10 10:00:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:00:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #2
+case_10_insufficient_anchors_s10_cnf_00003,2026-07-10 10:01:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:01:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #3
+case_10_insufficient_anchors_s10_cnf_00004,2026-07-10 10:01:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:01:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #4
+case_10_insufficient_anchors_s10_cnf_00005,2026-07-10 10:02:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_1,px-10,,,2026-07-10T10:02:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #5
+case_10_insufficient_anchors_s10_cnf_00006,2026-07-10 09:02:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,px-10,,,2026-07-10T10:02:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #6
+case_10_insufficient_anchors_s10_cnf_00007,2026-07-10 09:03:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,px-10,,,2026-07-10T10:03:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #7
+case_10_insufficient_anchors_s10_cnf_00008,2026-07-10 09:03:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,px-10,,,2026-07-10T10:03:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #8
+case_10_insufficient_anchors_s10_cnf_00009,2026-07-10 09:04:00,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,px-10,,,2026-07-10T10:04:01+00:00,GET,/api,200,Conflicting untrusted-seq clock #9
+case_10_insufficient_anchors_s10_cnf_00010,2026-07-10 09:04:30,u10,10.20.1.10,sess_case_10_insufficient_anchors_2,px-10,,,2026-07-10T10:04:31+00:00,GET,/api,200,Conflicting untrusted-seq clock #10

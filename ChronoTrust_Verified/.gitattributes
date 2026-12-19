@@ -1,0 +1,9 @@
+data/cases/** -text
+data/source_profiles.yaml -text
+data/ground_truth.json -text
+fixtures/raw/** -text
+*.db binary
+*.csv -text
+
+datasets/** -text
+baseline/** -text

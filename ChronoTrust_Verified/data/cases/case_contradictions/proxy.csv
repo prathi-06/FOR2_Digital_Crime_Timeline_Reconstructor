@@ -1,0 +1,3 @@
+event_id,timestamp,client_ip,user,method,url,host,status_code,session_id,request_id,role,external_ref_utc,message
+ev_con_proxy_001,2026-06-17 11:01:00,172.16.0.9,mallory,GET,/api/transfer,proxy-con,200,,req-imp-1,request,,GET /api/transfer 200
+ev_con_proxy_002,2026-06-17 11:08:50,,mallory,POST,/cycle,proxy-con,200,,req-cyc-2,request,,POST /cycle 200
